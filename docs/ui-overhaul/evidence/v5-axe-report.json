@@ -1,0 +1,425 @@
+{
+  "states": [
+    {
+      "state": "lit-surface-dark",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "passes": 47,
+      "lit_surface_text": [
+        {
+          "id": "how-it-works",
+          "tag": "P",
+          "colour": "rgb(255, 196, 163)",
+          "bg": "linear-gradient(134.997deg, oklab(0.349765 -0.00825886 0.012"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "H2",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(134.997deg, oklab(0.349765 -0.00825886 0.012"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "P",
+          "colour": "rgb(201, 194, 181)",
+          "bg": "linear-gradient(134.997deg, oklab(0.349765 -0.00825886 0.012"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "LI",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(134.997deg, oklab(0.349765 -0.00825886 0.012"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "H3",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(134.997deg, oklab(0.349765 -0.00825886 0.012"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "P",
+          "colour": "rgb(201, 194, 181)",
+          "bg": "linear-gradient(134.997deg, oklab(0.349765 -0.00825886 0.012"
+        },
+        {
+          "id": "safety",
+          "tag": "P",
+          "colour": "rgb(255, 196, 163)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "H2",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "P",
+          "colour": "rgb(243, 199, 123)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "H3",
+          "colour": "rgb(138, 216, 196)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "P",
+          "colour": "rgb(201, 194, 181)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "H3",
+          "colour": "rgb(138, 216, 196)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        }
+      ],
+      "has_world_canvas": false,
+      "world_state": "loading"
+    },
+    {
+      "state": "lit-surface-light",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "passes": 47,
+      "lit_surface_text": [
+        {
+          "id": "how-it-works",
+          "tag": "P",
+          "colour": "rgb(124, 45, 18)",
+          "bg": "linear-gradient(160deg, oklab(0.919008 0.00300799 0.022471),"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "H2",
+          "colour": "rgb(32, 37, 33)",
+          "bg": "linear-gradient(160deg, oklab(0.919008 0.00300799 0.022471),"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "P",
+          "colour": "rgb(83, 91, 84)",
+          "bg": "linear-gradient(160deg, oklab(0.919008 0.00300799 0.022471),"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "LI",
+          "colour": "rgb(32, 37, 33)",
+          "bg": "linear-gradient(160deg, oklab(0.919008 0.00300799 0.022471),"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "H3",
+          "colour": "rgb(32, 37, 33)",
+          "bg": "linear-gradient(160deg, oklab(0.919008 0.00300799 0.022471),"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "P",
+          "colour": "rgb(83, 91, 84)",
+          "bg": "linear-gradient(160deg, oklab(0.919008 0.00300799 0.022471),"
+        },
+        {
+          "id": "safety",
+          "tag": "P",
+          "colour": "rgb(124, 45, 18)",
+          "bg": "linear-gradient(135.01deg, oklab(0.919008 0.00300799 0.02247"
+        },
+        {
+          "id": "safety",
+          "tag": "H2",
+          "colour": "rgb(32, 37, 33)",
+          "bg": "linear-gradient(135.01deg, oklab(0.919008 0.00300799 0.02247"
+        },
+        {
+          "id": "safety",
+          "tag": "P",
+          "colour": "rgb(146, 64, 14)",
+          "bg": "linear-gradient(135.01deg, oklab(0.919008 0.00300799 0.02247"
+        },
+        {
+          "id": "safety",
+          "tag": "H3",
+          "colour": "rgb(17, 94, 89)",
+          "bg": "linear-gradient(135.01deg, oklab(0.919008 0.00300799 0.02247"
+        },
+        {
+          "id": "safety",
+          "tag": "P",
+          "colour": "rgb(83, 91, 84)",
+          "bg": "linear-gradient(135.01deg, oklab(0.919008 0.00300799 0.02247"
+        },
+        {
+          "id": "safety",
+          "tag": "H3",
+          "colour": "rgb(17, 94, 89)",
+          "bg": "linear-gradient(135.01deg, oklab(0.919008 0.00300799 0.02247"
+        }
+      ],
+      "has_world_canvas": false,
+      "world_state": "loading"
+    },
+    {
+      "state": "world-loaded",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "passes": 47,
+      "lit_surface_text": [
+        {
+          "id": "how-it-works",
+          "tag": "P",
+          "colour": "rgb(255, 196, 163)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "H2",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "P",
+          "colour": "rgb(201, 194, 181)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "LI",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "H3",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "P",
+          "colour": "rgb(201, 194, 181)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "P",
+          "colour": "rgb(255, 196, 163)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "H2",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "P",
+          "colour": "rgb(243, 199, 123)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "H3",
+          "colour": "rgb(138, 216, 196)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "P",
+          "colour": "rgb(201, 194, 181)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "H3",
+          "colour": "rgb(138, 216, 196)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        }
+      ],
+      "has_world_canvas": true,
+      "world_state": "ready"
+    },
+    {
+      "state": "world-reduced",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "passes": 47,
+      "lit_surface_text": [
+        {
+          "id": "how-it-works",
+          "tag": "P",
+          "colour": "rgb(255, 196, 163)",
+          "bg": "linear-gradient(135deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "H2",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(135deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "P",
+          "colour": "rgb(201, 194, 181)",
+          "bg": "linear-gradient(135deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "LI",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(135deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "H3",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(135deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "P",
+          "colour": "rgb(201, 194, 181)",
+          "bg": "linear-gradient(135deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "P",
+          "colour": "rgb(255, 196, 163)",
+          "bg": "linear-gradient(135deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "H2",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(135deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "P",
+          "colour": "rgb(243, 199, 123)",
+          "bg": "linear-gradient(135deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "H3",
+          "colour": "rgb(138, 216, 196)",
+          "bg": "linear-gradient(135deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "P",
+          "colour": "rgb(201, 194, 181)",
+          "bg": "linear-gradient(135deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "H3",
+          "colour": "rgb(138, 216, 196)",
+          "bg": "linear-gradient(135deg, oklab(0.349765 -0.00825886 0.012148)"
+        }
+      ],
+      "has_world_canvas": false,
+      "world_state": null
+    },
+    {
+      "state": "exploded-stage",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "passes": 47,
+      "lit_surface_text": [
+        {
+          "id": "how-it-works",
+          "tag": "P",
+          "colour": "rgb(255, 196, 163)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "H2",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "P",
+          "colour": "rgb(201, 194, 181)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "LI",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "H3",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "how-it-works",
+          "tag": "P",
+          "colour": "rgb(201, 194, 181)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "P",
+          "colour": "rgb(255, 196, 163)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "H2",
+          "colour": "rgb(244, 240, 232)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "P",
+          "colour": "rgb(243, 199, 123)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "H3",
+          "colour": "rgb(138, 216, 196)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "P",
+          "colour": "rgb(201, 194, 181)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        },
+        {
+          "id": "safety",
+          "tag": "H3",
+          "colour": "rgb(138, 216, 196)",
+          "bg": "linear-gradient(110deg, oklab(0.349765 -0.00825886 0.012148)"
+        }
+      ],
+      "has_world_canvas": true,
+      "world_state": "ready"
+    }
+  ],
+  "failures": []
+}

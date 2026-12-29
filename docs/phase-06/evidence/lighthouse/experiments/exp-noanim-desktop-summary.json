@@ -1,0 +1,24 @@
+{
+  "version": "13.9.1",
+  "tag": "exp-noanim",
+  "preset": "desktop",
+  "routes": {
+    "home": {
+      "scores": {
+        "performance": 68,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 405.0701,
+        "lcp": 405.0701,
+        "tbt": 1119,
+        "cls": 0,
+        "si": 1701.4938560567698,
+        "tti": 1799.3701,
+        "pt": null
+      }
+    }
+  }
+}

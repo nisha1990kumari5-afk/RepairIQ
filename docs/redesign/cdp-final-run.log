@@ -1,0 +1,112 @@
+# RepairIQ post-Council harness run (refreshed after final-verification harness race fix)
+# command: python -I scripts/cdp-journey-test.py
+# exit: 0 (3 consecutive exit-0 runs after the hash-wait race fix; final run logged)
+# fresh full run on dist/index.html = 138535 bytes (limit 153600)
+build-size: 138535 bytes; limit: 153600
+build-single-file-size: PASS 138535
+webgl-status: hero-canvas=ready,animation=false|explode-canvas=ready,animation=false
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\home-1024x900.png 32016 bytes
+device-route: PASS 
+device-guide-link: PASS 
+guide-step1-route: PASS 
+keyboard-next-step2: PASS guide-step-title
+browser-back-step1: PASS 
+browser-forward-step2: PASS 
+phase8-nav-step1: PASS {"navCount": 1, "links": ["Next step"], "finish": 0, "completion": false}
+m3-step1-illustration-safety: PASS true|162|109|visible|1|0|0|5
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\step-1-390.png 19855 bytes
+phase8-nav-step2: PASS {"navCount": 1, "links": ["Previous step", "Next step"], "finish": 0, "completion": false}
+m3-step2-illustration-safety: PASS true|176|139|visible|1|0|0|5
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\step-2-390.png 21079 bytes
+phase8-nav-step3: PASS {"navCount": 1, "links": ["Previous step", "Next step"], "finish": 0, "completion": false}
+m3-step3-illustration-safety: PASS true|215|210|visible|1|0|0|7
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\step-3-390.png 25702 bytes
+phase8-nav-step4: PASS {"navCount": 1, "links": ["Previous step", "Next step"], "finish": 0, "completion": false}
+m3-step4-illustration-safety: PASS true|116|108|visible|1|0|0|3
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\step-4-390.png 19408 bytes
+phase8-nav-step5: PASS {"navCount": 1, "links": ["Previous step", "Next step"], "finish": 0, "completion": false}
+m3-step5-illustration-safety: PASS true|154|142|visible|1|0|0|5
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\step-5-390.png 18766 bytes
+phase8-nav-step6: PASS {"navCount": 1, "links": ["Previous step", "Finish Guide"], "finish": 1, "completion": true}
+m3-step6-illustration-safety: PASS true|179|157|visible|1|0|0|5
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\step-6-390.png 19912 bytes
+phase8-final-finish-contract: PASS {"finishCount": 1, "finishText": "Finish Guide", "href": "#/devices/phones/apple-iphone-13", "links": ["Previous step", "Finish Guide"], "navCount": 1, "nextCount": 0, "inCompletion": true, "resultBefore": true, "escalationBefore": true, "completion": true}
+m3-mobile-order-step6: PASS [109, 636, 753, 1834, 2972, 3569]
+m3-prep-closed-mobile: PASS 
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\guide-final-390.png 15194 bytes
+keyboard-finish-focus-visible: PASS {"tag": "A", "text": "Finish Guide", "finish": true, "focusVisible": true, "outline": "solid", "width": "2px", "color": "rgb(255, 196, 163)"}
+keyboard-finish-destination: PASS 
+finish-browser-back: PASS 
+finish-browser-forward: PASS 
+invalid-route-notfound: PASS 
+malformed-route-notfound: PASS 
+m3b-suggestions-fit-390x844: PASS 5|703|844|true|5
+m3b-suggestions-fit-320x640: PASS 5|628|640|true|5
+m3b-suggestions-fit-844x390: PASS 5|378|390|true|5
+keyboard-search-arrow: PASS suggestion-0
+keyboard-search-enter: PASS 
+m3b-categories-order: PASS true|true
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\home-390.png 19572 bytes
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\browse-390.png 16338 bytes
+m3b-home-hidden-on-guide: PASS 
+phase12-skip-link-guide: PASS #/devices/phones/apple-iphone-13/problems/p-iphone13-port/guide|#/devices/phones/apple-iphone-13/problems/p-iphone13-port/guide|guide-heading|true
+guide-link: PASS 
+m3b-next-heading-position: PASS 80
+a11y-home-focus: PASS 
+a11y-guide-focus: PASS 
+brand-link: PASS 
+brand-home-route: PASS 
+phase12-search-submit-click: PASS 
+phase12-search-submit-focus: PASS browse-title|Showing 1 device for “pixel”
+ui-f2-browse-clear: PASS 
+ui-f1-cross-category-submit-click: PASS 
+ui-f1-cross-category-submit: PASS {"tab": "laptops", "name": true, "status": "Showing 1 device for \u201cmacbook\u201d", "focus": "browse-title"}
+a3-combobox-closes-on-tab-away: PASS false|true
+a3-suggestion-mouse-click: PASS 
+f-arch-11-step-canonical: PASS #/devices/phones/apple-iphone-13/problems/p-iphone13-port/guide/steps/6|Step 6 of 6
+phase12-legacy-main-deep-link: PASS #main||false|true
+r1-hero-search-fold-844x390: PASS 291|390|none|453
+r1-hero-search-fold-768x450: PASS 291|450|none|453
+r3-home-grid-columns-390: PASS 1
+r3-home-overflow-390x844: PASS {"scroll": 390, "body": 390, "viewport": 390, "bad": []}
+r3-home-grid-columns-768: PASS 2
+r3-home-overflow-768x1024: PASS {"scroll": 758, "body": 758, "viewport": 768, "bad": []}
+r3-home-grid-columns-1440: PASS 3
+r3-home-overflow-1440x1000: PASS {"scroll": 1430, "body": 1430, "viewport": 1440, "bad": []}
+m3b-landscape-prep-collapsed: PASS False
+landscape-next-link: PASS 
+m3b-landscape-next-visible: PASS [80, 233, 390]
+m3b-320-nav-height: PASS 48
+phase9-layout-320x700: PASS {"columns": "262px", "count": 1, "width": 320, "height": 700}
+phase9-overflow-320x700: PASS {"scroll": 320, "body": 320, "viewport": 320, "bad": []}
+phase9-broken-images-320x700: PASS {"total": 0, "broken": []}
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\guide-320x700.png 20262 bytes
+phase9-layout-390x844: PASS {"columns": "332px", "count": 1, "width": 390, "height": 844}
+phase9-overflow-390x844: PASS {"scroll": 390, "body": 390, "viewport": 390, "bad": []}
+phase9-broken-images-390x844: PASS {"total": 0, "broken": []}
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\guide-390x844.png 26438 bytes
+phase9-layout-844x390: PASS {"columns": "770px", "count": 1, "width": 844, "height": 390}
+phase9-overflow-844x390: PASS {"scroll": 844, "body": 844, "viewport": 844, "bad": []}
+phase9-broken-images-844x390: PASS {"total": 0, "broken": []}
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\guide-844x390.png 18138 bytes
+phase9-layout-768x1024: PASS {"columns": "348px 288px", "count": 2, "width": 768, "height": 1024}
+phase9-overflow-768x1024: PASS {"scroll": 758, "body": 758, "viewport": 768, "bad": []}
+phase9-broken-images-768x1024: PASS {"total": 0, "broken": []}
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\guide-768x1024.png 37007 bytes
+phase9-layout-1024x900: PASS {"columns": "490.594px 401.406px", "count": 2, "width": 1024, "height": 900}
+phase9-overflow-1024x900: PASS {"scroll": 1014, "body": 1014, "viewport": 1024, "bad": []}
+phase9-broken-images-1024x900: PASS {"total": 0, "broken": []}
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\guide-1024x900.png 40631 bytes
+phase9-layout-1440x1000: PASS {"columns": "566.5px 463.5px", "count": 2, "width": 1440, "height": 1000}
+phase9-overflow-1440x1000: PASS {"scroll": 1430, "body": 1430, "viewport": 1440, "bad": []}
+phase9-broken-images-1440x1000: PASS {"total": 0, "broken": []}
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\guide-1440x1000.png 45806 bytes
+phase9-reduced-motion: PASS {"matches": true, "reveals": true, "heroAnimation": "none", "scenes": ["false", "false"], "explode": "1"}
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\reduced-motion-1024x900.png 32016 bytes
+phase9-reduced-guide-content: PASS 
+phase9-no-webgl-fallback: PASS {"hero": "failed", "explode": "failed", "heroFallback": "block", "explodeFallback": "block", "canvasVisibility": "hidden", "title": "visible"}
+screenshot: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba\no-webgl-1024x900.png 36772 bytes
+phase9-no-webgl-guide-usable: PASS 
+phase9-console-and-network-errors: PASS []
+screenshots-dir: C:\Users\Nagendra\AppData\Local\Temp\repairiq-phase9-screenshots-3v8vv3ba
+phase9-failures: 0 []

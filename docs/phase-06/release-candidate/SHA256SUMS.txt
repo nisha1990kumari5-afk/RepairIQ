@@ -1,0 +1,6 @@
+# REPAIRIQ Release Candidate - SHA-256 Checksums
+# Generated 2026-12-27 after final verification pass
+# Build size: 142,465 bytes (under 153,600 hard gate, under 150,000 preferred threshold)
+6cf6ea2c3e4cb9f74660a6af0c224019fdb718575d98e2e07809275c766a577c  index.html
+5b5ebb972d9dd421488095f8fcb8e7feec772093ee2bd308cabc1f69ecdba50e  package-validation.json
+f299e412cbaf0c20280a1a9dd8518210bb3dac03c2e329e807e53aaa16a78984  README.md

@@ -1,0 +1,21 @@
+{
+  "name": "repairiq",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/inline-build.mjs",
+    "preview": "vite preview",
+    "test:mobile": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "http-server": "^14.1.1",
+    "playwright": "^1.66.1",
+    "vite": "^7.0.0"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  }
+}

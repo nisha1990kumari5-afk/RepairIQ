@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-27T05:06:44.748Z",
+  "originalSize": 152732,
+  "part1": {
+    "size": 120100,
+    "encoding": "base85"
+  },
+  "part2": {
+    "size": 32632
+  },
+  "reconstruction": {
+    "matches": true,
+    "method": "simple concatenation"
+  },
+  "sha256": "6fa942f8faa4c93648ad79270b007b60bd9505faae111c70c03c210131afa0be",
+  "gates": {
+    "hardGate": 153600,
+    "headroom": 868,
+    "preferredThreshold": 150000,
+    "exceedsPreferred": true,
+    "multiPartRequired": true
+  }
+}

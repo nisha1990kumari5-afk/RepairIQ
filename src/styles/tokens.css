@@ -1,0 +1,204 @@
+/* ============================================================
+   RepairIQ — Industrial Editorial design tokens.
+   Candidate D light foundation: graphite ink on warm paper,
+   burnt orange actions, stone surfaces, and copper material accents.
+   Existing token names are preserved for downstream styles and WebGL.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* Primitive materials — raw values, not component colors. */
+  --paper-50: #FBF8F1;
+  --paper-200: #EAE4D8;
+  --graphite-950: #111411;
+  --graphite-800: #202521;
+  --graphite-700: #2A302B;
+  --stone-500: #7F877E;
+  --stone-300: #C9C2B5;
+  --burnt-900: #581C0C;
+  --burnt-800: #7C2D12;
+  --burnt-700: #9A3412;
+  --copper-200: #FFC4A3;
+  --sage-800: #115E59;
+  --sage-300: #8AD8C4;
+  --amber-800: #92400E;
+  --amber-300: #F3C77B;
+  --red-800: #991B1B;
+  --red-700: #B91C1C;
+  --red-300: #F3A6A6;
+
+  /* Semantic surfaces — theme overrides below change only these aliases. */
+  --color-bg: #171A17;
+  --color-bg-deep: var(--graphite-950);
+  --color-surface: var(--graphite-800);
+  --color-surface-2: var(--graphite-700);
+  --color-surface-3: #343A35;
+  --color-text: #F4F0E8;
+  --color-text-muted: var(--stone-300);
+  --color-border: var(--stone-500);
+  --color-border-strong: #7F877E;
+  --color-primary: #F0A17E;
+  --color-primary-hover: var(--copper-200);
+  --color-primary-active: #FFD7BE;
+  --color-btn-primary: #F0A17E;
+  --color-btn-primary-hover: var(--copper-200);
+  --color-btn-primary-active: #FFD7BE;
+  --color-on-btn-primary: var(--graphite-800);
+  --color-secondary: #D9D4C9;
+  --color-secondary-hover: var(--paper-50);
+  --color-secondary-active: var(--stone-300);
+  --color-secondary-foreground: var(--graphite-800);
+  --color-success-ink: var(--sage-300);
+  --color-warning: var(--amber-300);
+  --color-warning-ink: var(--amber-300);
+  --color-danger: var(--red-300);
+  --color-danger-ink: var(--red-300);
+  --color-accent: #E87957;
+  --color-focus: var(--copper-200);
+
+  /* Severity chip surfaces and inks. */
+  --chip-low-bg: #1D3530;
+  --chip-low-ink: var(--sage-300);
+  --chip-med-bg: #3A2D18;
+  --chip-med-ink: var(--amber-300);
+  --chip-high-bg: #3B2222;
+  --chip-high-ink: var(--red-300);
+
+  /* Intentional system type scale. No external font is loaded. */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-body: 1rem;
+  --text-h4: 1.125rem;
+  --text-h3: 1.375rem;
+  --text-h2: clamp(1.9rem, 1.35rem + 2.1vw, 3.25rem);
+  --text-h1: clamp(2.55rem, 1.35rem + 5.3vw, 5.75rem);
+  --leading-tight: 0.98;
+  --leading-heading: 1.14;
+  --leading-body: 1.65;
+  --tracking-display: -0.03em;
+  --tracking-label: 0.14em;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Four-pixel spacing rhythm and editorial geometry. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-section-lg: 6rem;
+  --spacing-page-x: var(--space-4);
+  --radius-sm: 0.375rem;
+  --radius-btn: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --border-strong-width: 2px;
+  --container-max: 72rem;
+  --container-reading: 44rem;
+  --header-h: 4.25rem;
+  --touch-target: 44px;
+
+  /* Print-inspired elevation, restrained in dark surfaces. */
+  --shadow-card: 0 1px 0 0 rgb(244 240 232 / 5%), 0 12px 28px -20px rgb(0 0 0 / 70%);
+  --shadow-card-hover: 0 3px 0 0 rgb(244 240 232 / 7%), 0 18px 36px -20px rgb(0 0 0 / 75%);
+  --shadow-pop: 0 24px 56px -20px rgb(0 0 0 / 82%);
+  --shadow-button: 0 4px 0 0 rgb(0 0 0 / 22%);
+  --shadow-button-hover: 0 6px 0 0 rgb(0 0 0 / 24%);
+  --shadow-focus: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-focus);
+  /* Disabled states use explicit muted pairings, not opacity, to preserve contrast. */
+  --opacity-disabled: 1;
+
+  /* Motion tokens; reduced-motion CSS overrides every animated rule. */
+  --dur: 0.2s;
+  --dur-slow: 0.35s;
+  --ease: cubic-bezier(0.22, 0.61, 0.21, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Component aliases for downstream implementation. */
+  --display-open: 0.5;
+  --display-spread: 1;
+  --display-board: #26463e;
+  --display-cell: #d8643f;
+
+  /* Runtime-owned scene and interaction values. */
+  --scroll-progress: 0;
+  --explode: 0;
+  --page-scroll: 0;
+
+  /* Lighting rig (HDRI-inspired CSS environment, not an HDRI texture). */
+  --light-key: #FFD9A0;
+
+  /* CSS-3D stage orbit (set at runtime by micro.js, fine pointer only). */
+  --orbit-x: 0deg;
+  --orbit-y: 0deg;
+
+  /* Component aliases for downstream implementation. */
+  --button-disabled-bg: var(--color-surface-3);
+  --button-disabled-fg: var(--color-text-muted);
+  --card-bg: var(--color-surface);
+  --card-fg: var(--color-text);
+  --card-border: var(--color-border);
+  --card-padding: var(--space-5);
+}
+
+/* Explicit light theme. Candidate D supplies the exact approved palette. */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #F4F0E8;
+  --color-bg-deep: var(--paper-200);
+  --color-surface: var(--paper-50);
+  --color-surface-2: var(--paper-200);
+  --color-surface-3: #E4DED2;
+  --color-text: #202521;
+  --color-text-muted: #535B54;
+  --color-border: #7C766B;
+  --color-border-strong: #7C766B;
+  --color-primary: #9A3412;
+  --color-primary-hover: var(--burnt-800);
+  --color-primary-active: var(--burnt-900);
+  --color-btn-primary: #9A3412;
+  --color-btn-primary-hover: var(--burnt-800);
+  --color-btn-primary-active: var(--burnt-900);
+  --color-on-btn-primary: #FFFFFF;
+  --color-secondary: #D9D4C9;
+  --color-secondary-hover: #E5E0D6;
+  --color-secondary-active: #CCC6BA;
+  --color-secondary-foreground: var(--graphite-800);
+  --color-success-ink: var(--sage-800);
+  --color-warning: var(--amber-800);
+  --color-warning-ink: var(--amber-800);
+  --color-danger: var(--red-700);
+  --color-danger-ink: var(--red-800);
+  --color-accent: #C65D3A;
+  --color-focus: var(--burnt-700);
+
+  --chip-low-bg: #E3EEE9;
+  --chip-low-ink: var(--sage-800);
+  --chip-med-bg: #F7E7C6;
+  --chip-med-ink: var(--amber-800);
+  --chip-high-bg: #F5DEDB;
+  --chip-high-ink: var(--red-800);
+
+  --shadow-card: 4px 4px 0 0 rgb(32 37 33 / 10%);
+  --shadow-card-hover: 6px 6px 0 0 rgb(32 37 33 / 13%);
+  --shadow-pop: 8px 8px 0 0 rgb(32 37 33 / 12%);
+  --shadow-button: 0 3px 0 0 var(--burnt-900);
+  --shadow-button-hover: 0 4px 0 0 var(--burnt-900);
+  --shadow-focus: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-focus);
+}

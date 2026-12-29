@@ -1,0 +1,94 @@
+diff --git a/src/lib/router.js b/C:/Users/Nagendra/AppData/Local/Temp/repairiq-phase04-combo/src/lib/router.js
+index 5b1ed29..2d09e32 100644
+--- a/src/lib/router.js
++++ b/C:/Users/Nagendra/AppData/Local/Temp/repairiq-phase04-combo/src/lib/router.js
+@@ -16,6 +16,7 @@ import { getGuide } from '../data/guides.js';
+ import { getDiagnostic } from '../data/diagnostics.js';
+ import { renderGuide, guideHash } from './guide.js';
+ import { renderDiagnostic, diagnosticHash } from './diagnostic.js';
++import { renderPhoto, photoHash, releasePhoto } from './photo.js';
+ import { refreshReveals } from './motion.js';
+ import { SECTION_IDS } from './routes.js';
+ import {
+@@ -129,10 +130,12 @@ function renderDevice(device) {
+ function addDiagAction(actions, device, problem, flow) {
+   const start = el('a', 'btn btn-secondary btn-base', 'Start troubleshooting');
+   start.href = diagnosticHash(device, problem, []);
+-  actions.append(start, el('span', 'guide-status-chip', `Guided questions: ${diagnosticStatusShort(flow)}`));
++  const photo = el('a', 'btn btn-secondary btn-base', 'Photo check (optional)');
++  photo.href = photoHash(device, problem);
++  actions.append(start, photo, el('span', 'guide-status-chip', `Guided questions: ${diagnosticStatusShort(flow)}`));
+ }
+ 
+-function renderProblem(device, problem, guide) {
++function renderProblem(device, problem, guide, missingPhoto) {
+   const root = $('problem-root');
+   if (!root) return;
+   root.replaceChildren();
+@@ -182,6 +185,7 @@ function renderProblem(device, problem, guide) {
+     );
+   }
+   if (!flow) panel.append(el('p', null, 'No guided diagnostic questions yet.'));
++  if (missingPhoto) panel.append(el('p', null, 'No photo-based checks for this problem yet.'));
+   root.append(panel);
+ 
+   const available = device.problems
+@@ -228,6 +232,13 @@ export function parseRoute(hash) {
+         if (!diagnostic) return { name: 'problem', device, problem, guide: guide || null, missingDiagnostic: true };
+         return { name: 'diagnostic', device, problem, guide: guide || null, diagnostic, trail: parts.slice(6) };
+       }
++      if (parts[5] === 'photo') {
++        if (parts.length !== 6) return { name: 'notfound' };
++        const flow = getDiagnostic(problem.id);
++        return flow
++          ? { name: 'photo', device, problem, guide: guide || null, flow }
++          : { name: 'problem', device, problem, guide: guide || null, missingPhoto: true };
++      }
+       if (parts[5] !== 'guide') return { name: 'notfound' };
+       // No published guide: render the honest problem state instead of a guide.
+       if (!guide) return { name: 'problem', device, problem, guide: null, missingGuide: true };
+@@ -249,6 +260,7 @@ const ROUTE_TITLES = {
+   device: (d) => `${d.name} problems — RepairIQ`,
+   problem: (d, p) => `${p.title} — ${d.name} — RepairIQ`,
+   guide: (g) => `${g.title} — RepairIQ`,
++  photo: (d, p) => `Photo check — ${p.title} — RepairIQ`,
+   notfound: 'Page not found — RepairIQ'
+ };
+ 
+@@ -258,6 +270,7 @@ let lastDiagnosticProblemId = null;
+ 
+ export function route() {
+   const r = parseRoute(window.location.hash);
++  if (r.name !== 'photo') releasePhoto();
+   const prevName = lastRouteName;
+   lastRouteName = r.name;
+   const sameDiagnostic = r.name === 'diagnostic' && prevName === 'diagnostic' &&
+@@ -305,11 +318,11 @@ export function route() {
+     return;
+   }
+   if (r.name === 'problem') {
+-    if (r.missingGuide || r.missingDiagnostic) {
++    if (r.missingGuide || r.missingDiagnostic || r.missingPhoto) {
+       const canonical = problemHash(r.device, r.problem);
+       if (window.location.hash !== canonical) history.replaceState(null, '', canonical);
+     }
+-    renderProblem(r.device, r.problem, r.guide);
++    renderProblem(r.device, r.problem, r.guide, r.missingPhoto);
+     showView('problem');
+     document.title = ROUTE_TITLES.problem(r.device, r.problem);
+     window.scrollTo(0, 0);
+@@ -330,6 +343,14 @@ export function route() {
+     }
+     return;
+   }
++  if (r.name === 'photo') {
++    renderPhoto(r.device, r.problem, r.flow);
++    showView('problem');
++    document.title = ROUTE_TITLES.photo(r.device, r.problem);
++    window.scrollTo(0, 0);
++    focusHeading('photo-heading');
++    return;
++  }
+   if (r.name === 'guide') {
+     // Canonicalize out-of-range or /steps/1 hashes to the step actually shown.
+     const total = Array.isArray(r.guide.steps) ? r.guide.steps.length : 0;

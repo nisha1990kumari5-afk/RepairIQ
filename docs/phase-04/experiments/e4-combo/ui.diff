@@ -1,0 +1,143 @@
+diff --git a/src/lib/ui.js b/C:/Users/Nagendra/AppData/Local/Temp/repairiq-phase04-combo/src/lib/ui.js
+index 74e89ce..a8ccfc1 100644
+--- a/src/lib/ui.js
++++ b/C:/Users/Nagendra/AppData/Local/Temp/repairiq-phase04-combo/src/lib/ui.js
+@@ -17,7 +17,6 @@ const state = { categoryId: CATEGORIES[0].id, query: '', queryLabel: '', searchA
+ let lastCategoryId = CATEGORIES[0].id;
+ const el = {};
+ let tabs = [];
+-let dialogTrigger = null;
+ 
+ const $ = (id) => document.getElementById(id);
+ 
+@@ -39,13 +38,6 @@ function cacheElements() {
+   el.input = $('search-input');
+   el.clear = $('search-clear');
+   el.listbox = $('search-suggestions');
+-  el.dialog = $('device-dialog');
+-  el.dialogClose = $('dialog-close');
+-  el.dialogTitle = $('dialog-title');
+-  el.dialogPill = $('dialog-pill');
+-  el.dialogModel = $('dialog-model');
+-  el.dialogProblems = $('dialog-problems');
+-  el.dialogNotice = $('dialog-notice');
+ }
+ 
+ /* ---------------- Theme ---------------- */
+@@ -380,100 +372,14 @@ function applyQuery(raw) {
+   render();
+ }
+ 
+-/* ---------------- Device dialog ---------------- */
++/* ---------------- Device cards ---------------- */
+ 
+-function canModal() {
+-  return typeof el.dialog?.showModal === 'function';
+-}
+-
+-function openDialog(deviceId, trigger) {
+-  const dialog = el.dialog;
+-  const device = DEVICES.find((d) => d.id === deviceId);
+-  if (!dialog || !device) return;
+-
+-  dialogTrigger = trigger || document.activeElement;
+-
+-  const category = CATEGORIES.find((c) => c.id === device.category);
+-  if (el.dialogPill) el.dialogPill.textContent = category ? category.label : device.category;
+-  if (el.dialogTitle) el.dialogTitle.textContent = device.name;
+-  if (el.dialogModel) el.dialogModel.textContent = `${device.brand} — ${device.model}`;
+-
+-  if (el.dialogProblems) {
+-    el.dialogProblems.replaceChildren();
+-    device.problems.forEach((problem) => {
+-      const row = document.createElement('li');
+-      row.className = 'dialog-problem';
+-
+-      const title = document.createElement('span');
+-      title.textContent = problem.title;
+-
+-      const sev = document.createElement('span');
+-      const level = ['low', 'medium', 'high'].includes(problem.severity) ? problem.severity : 'medium';
+-      sev.className = `sev sev-${level}`;
+-      sev.textContent = level.charAt(0).toUpperCase() + level.slice(1);
+-
+-      row.append(title, sev);
+-      el.dialogProblems.append(row);
+-    });
+-  }
+-
+-  if (el.dialogNotice) el.dialogNotice.textContent = CATALOG_NOTICE;
+-
+-  if (canModal()) {
+-    if (!dialog.open) dialog.showModal();
+-  } else {
+-    // Fallback when showModal is absent: no native focus trap or backdrop;
+-    // Escape is handled manually and focus moves to the heading (tabindex=-1).
+-    dialog.setAttribute('open', '');
+-    document.addEventListener('keydown', onDialogEscape);
+-    if (el.dialogTitle) el.dialogTitle.focus();
+-  }
+-}
+-
+-function onDialogEscape(event) {
+-  if (event.key === 'Escape') closeDialog();
+-}
+-
+-function closeDialog() {
+-  const dialog = el.dialog;
+-  if (!dialog) return;
+-  if (canModal()) {
+-    if (dialog.open) dialog.close();
+-  } else {
+-    dialog.removeAttribute('open');
+-    document.removeEventListener('keydown', onDialogEscape);
+-    if (dialogTrigger && typeof dialogTrigger.focus === 'function') dialogTrigger.focus();
+-    dialogTrigger = null;
+-  }
+-}
+-
+-function initDialog() {
+-  if (!el.dialog) return;
+-
+-  if (el.dialogClose) el.dialogClose.addEventListener('click', closeDialog);
+-
+-  el.dialog.addEventListener('close', () => {
+-    document.removeEventListener('keydown', onDialogEscape);
+-    if (dialogTrigger && typeof dialogTrigger.focus === 'function') dialogTrigger.focus();
+-    dialogTrigger = null;
+-  });
+-
+-  el.dialog.addEventListener('click', (event) => {
+-    if (event.target === el.dialog) closeDialog();
+-  });
+-
+-  if (el.grid) {
+-    el.grid.addEventListener('click', (event) => {
+-      const card = event.target.closest('[data-device-id]');
+-      const device = card && DEVICES.find((d) => d.id === card.dataset.deviceId);
+-      if (device) navigateToDevice(device);
+-    });
+-  }
+-
+-  // Event-driven dialog opening; the dispatcher passes the trigger element.
+-  document.addEventListener('repairiq:open-dialog', (event) => {
+-    const deviceId = event.detail && event.detail.deviceId;
+-    if (deviceId) openDialog(deviceId, (event.detail && event.detail.trigger) || document.activeElement);
++function initDeviceCards() {
++  if (!el.grid) return;
++  el.grid.addEventListener('click', (event) => {
++    const card = event.target.closest('[data-device-id]');
++    const device = card && DEVICES.find((d) => d.id === card.dataset.deviceId);
++    if (device) navigateToDevice(device);
+   });
+ }
+ 
+@@ -486,6 +392,6 @@ export function initUI() {
+   initTabs();
+   if (el.catalogNotice) el.catalogNotice.textContent = CATALOG_NOTICE;
+   initSearch({ el, applyQuery });
+-  initDialog();
++  initDeviceCards();
+   render();
+ }
+\ No newline at end of file

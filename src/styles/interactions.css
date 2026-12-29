@@ -1,0 +1,219 @@
+/* ============================================================
+   Interactions — micro-interaction layer and route/step motion.
+   Only transform, opacity, and color are animated. Every effect
+   has a reduced-motion fallback that keeps state clarity.
+   ============================================================ */
+
+/* ---- Hero intro: staged word + element reveal ---- */
+
+.hero-title .word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  margin-inline-end: 0.24em;
+  padding-bottom: 0.1em;
+}
+
+.hero-title .word > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transform-origin: left bottom;
+  animation: word-rise 0.7s var(--ease-out-expo) forwards;
+  animation-delay: calc(0.06s + var(--i, 0) * 0.055s);
+}
+
+.hero-title .word:nth-child(1) > span { --i: 0; }
+.hero-title .word:nth-child(2) > span { --i: 1; }
+.hero-title .word:nth-child(3) > span { --i: 2; }
+.hero-title .word:nth-child(4) > span { --i: 3; }
+.hero-title .word:nth-child(5) > span { --i: 4; }
+
+.accent-word > span {
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: var(--weight-regular);
+}
+
+@keyframes word-rise {
+  to { transform: translateY(0); }
+}
+
+.hero-enter {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: hero-enter 0.55s var(--ease-out-expo) forwards;
+  animation-delay: calc(0.26s + var(--i, 0) * 0.06s);
+}
+
+@keyframes hero-enter {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Press feedback: ripple host + layer ---- */
+
+.btn,
+.tab,
+.icon-btn,
+.search-submit,
+.search-clear,
+.suggestion,
+.diag-opt {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ripple {
+  position: absolute;
+  z-index: -1;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: currentColor;
+  opacity: 0.26;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple 0.55s var(--ease-out-quart) forwards;
+}
+
+@keyframes ripple {
+  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/* ---- Magnetic primary CTAs (desktop fine pointer only) ---- */
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-magnetic,
+  .guide-nav .btn-primary {
+    transform: translate(var(--mx, 0px), var(--my, 0px)) translateY(var(--lift, 0px));
+    transition: transform var(--duration-normal) var(--ease-out-back), background-color var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+
+  .btn-magnetic:hover,
+  .guide-nav .btn-primary:hover { --lift: 1px; }
+
+  .btn-magnetic:active,
+  .guide-nav .btn-primary:active { --lift: 2px; transition-duration: 90ms; }
+}
+
+/* ---- Search: focus ring, suggestions ---- */
+
+.search-field:focus-within {
+  border-color: var(--color-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+.suggestion {
+  animation: sug-in var(--duration-normal) var(--ease-out-expo) backwards;
+  animation-delay: calc(var(--si, 0) * 24ms);
+}
+
+@keyframes sug-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+/* ---- Category tabs: sliding pill (JS positions the ink) ---- */
+
+.tablist { position: relative; }
+
+.tab-ink {
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 100px;
+  height: auto;
+  border-radius: var(--radius-pill);
+  background: var(--color-btn-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-slow) var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.tab { z-index: 1; }
+.tab[aria-selected="true"]::after { display: none; }
+
+/* ---- Nav indicator ---- */
+
+@media (min-width: 768px) {
+  .site-nav { position: relative; }
+}
+
+.nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  width: 100px;
+  height: 2px;
+  background: var(--color-primary);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur) var(--ease-out-expo), opacity var(--dur) var(--ease);
+  pointer-events: none;
+}
+
+.nav-link { position: relative; z-index: 1; }
+.nav-link:hover { background: transparent; }
+
+.nav-link:hover ~ .nav-indicator,
+.nav-indicator.is-on { opacity: 1; }
+
+/* ---- Theme toggle: quiet cross-fade ---- */
+
+.theme-orb {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+}
+
+.theme-orb svg {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--dur-slow) var(--ease-out-expo), opacity var(--dur) var(--ease);
+}
+
+[data-theme="dark"] .theme-orb .icon-sun { transform: rotate(45deg) scale(0.5); opacity: 0; }
+[data-theme="dark"] .theme-orb .icon-moon { transform: rotate(0) scale(1); opacity: 1; }
+[data-theme="light"] .theme-orb .icon-sun { transform: rotate(0) scale(1); opacity: 1; }
+[data-theme="light"] .theme-orb .icon-moon { transform: rotate(-45deg) scale(0.5); opacity: 0; }
+
+.theme-toggle .icon-moon,
+.theme-toggle .icon-sun { display: block; }
+
+/* ---- Route transitions: short cross-fade + rise ---- */
+
+.route-enter { animation: route-in var(--dur-slow) var(--ease-out-expo); }
+
+@keyframes route-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Guide step swap ---- */
+
+/* ---- Drawer: opaque surface on phones ---- */
+@media (max-width: 767px) {
+  .site-nav.is-open { background: var(--color-surface); }
+  .nav-indicator { display: none; }
+}
+
+/* ---- Reduced motion: motion.css zeroes durations; keep state clarity ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Final state without the animation; elements use `forwards` to stay visible. */
+  .hero-title .word > span,
+  .hero-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ripple { display: none; }
+  .route-enter, .suggestions { animation: none !important; }
+  .btn-magnetic, .guide-nav .btn-primary, .device-card:hover { transform: none !important; }
+}

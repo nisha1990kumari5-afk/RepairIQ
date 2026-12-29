@@ -1,0 +1,185 @@
+{
+  "tool": "axe-core 4.10.2",
+  "date": "2026-12-26",
+  "viewport": "390x844 mobile emulation, headless Chrome",
+  "routes": {
+    "home-dark": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 22,
+          "nodes": [
+            {
+              "target": ".hero-index",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": ".word:nth-child(1) > span",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": ".word:nth-child(2) > span",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": ".accent-word.word:nth-child(3) > span",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": ".accent-word.word:nth-child(4) > span",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": ".accent-word.word:nth-child(5) > span",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": ".hero-sub",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": "#search-hint",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "passes": 47,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "home-light": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 22,
+          "nodes": [
+            {
+              "target": ".hero-index",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": ".word:nth-child(1) > span",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": ".word:nth-child(2) > span",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": ".accent-word.word:nth-child(3) > span",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": ".accent-word.word:nth-child(4) > span",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": ".accent-word.word:nth-child(5) > span",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": ".hero-sub",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": "#search-hint",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "passes": 47,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "device": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 37,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "problem-guided": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 40,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "problem-unguided": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 40,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "guide-step1": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 5,
+          "nodes": [
+            {
+              "target": "text[y=\"20\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[y=\"38\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[x=\"142\"]",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[x=\"38\"]",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[y=\"186\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        }
+      ],
+      "passes": 45,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "diagnostic-question": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 43,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "diagnostic-stop": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 40,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "diagnostic-service": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 40,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "notfound": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 36,
+      "rules": 104,
+      "version": "4.10.2"
+    }
+  }
+}

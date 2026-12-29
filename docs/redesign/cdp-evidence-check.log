@@ -1,0 +1,26 @@
+# RepairIQ post-Council evidence checks (Work Order C)
+# command: python -I scripts/cdp-evidence-check.py
+# exit: 0 (final run; one earlier run of the same build also exited 0)
+# headless Chrome with --disable-gpu (software GL); dist/index.html = 138535 bytes
+build-size: 138535 bytes; limit: 153600
+webgl-baseline: {"hero": "ready", "explode": "ready", "captured": "object", "isLost": false}
+webgl-baseline-ready: PASS {"hero": "ready", "explode": "ready", "isLost": false, "renderer": "WebKit WebGL"}
+webgl-context-lost-fallback: PASS {"hero": "lost", "explode": "lost", "isLost": true, "heroFallback": "block", "explodeFallback": "block", "heroCanvasVisibility": "hidden", "explodeCanvasVisibility": "hidden", "heroStageState": "lost", "explodeStageState": "lost"}
+webgl-context-restored-ready: PASS {"hero": "ready", "explode": "ready", "isLost": false, "sizes": [408, 356, 476, 596], "heroAnim": "false", "explodeAnim": "false"}
+webgl-route-dispose: PASS {"hash": "#/devices/phones/apple-iphone-13", "hero": "disposed", "explode": "disposed", "heroAnim": "false", "explodeAnim": "false", "homeHidden": true, "glLostAfterDispose": true}
+reduced-baseline-no-preference: {"reduce": false, "heroAnim": "false", "explodeAnim": "false", "explode": "0.000"}
+reduced-scroll-driver-before-toggle: 0.945
+reduced-scroll-driver-active-before-toggle: PASS 0.945
+reduced-live-toggle-static: PASS {"matches": true, "revealCount": 19, "revealsVisible": true, "revealsOpaque": true, "revealOpacityMin": 1, "heroAnim": "false", "explodeAnim": "false", "explode": "1", "heroAnimationName": "none"}
+reduced-live-scroll-ignored: PASS explode=1
+reduced-resume-values: {"atTop": {"reduce": false, "explode": "0.000"}, "duringScroll": {"heroAnim": "true", "explodeAnim": "true"}, "afterScroll": "0.945"}
+reduced-live-toggle-resumes-scroll: PASS {"atTop": {"reduce": false, "explode": "0.000"}, "duringScroll": {"heroAnim": "true", "explodeAnim": "true"}, "afterScroll": "0.945"}
+forced-colors-note: CDP media emulation, not real Windows High Contrast
+forced-colors-values: {"forced": true, "focusWithin": true, "activeId": "search-input", "outlineStyle": "solid", "outlineWidth": "2px", "outlineColor": "rgb(26, 235, 255)", "outlineOffset": "2px", "fieldBorder": "1px solid rgb(255, 255, 255)", "submitBorder": "1px solid rgb(255, 255, 255)", "clearBorder": "1px solid rgb(255, 255, 255)"}
+forced-colors-search-outline: PASS {"forced": true, "focusWithin": true, "activeId": "search-input", "outlineStyle": "solid", "outlineWidth": "2px", "outlineColor": "rgb(26, 235, 255)", "outlineOffset": "2px", "fieldBorder": "1px solid rgb(255, 255, 255)", "submitBorder": "1px solid rgb(255, 255, 255)", "clearBorder": "1px solid rgb(255, 255, 255)"}
+forced-colors-search-borders: PASS {"field": "1px solid rgb(255, 255, 255)", "submit": "1px solid rgb(255, 255, 255)", "clear": "1px solid rgb(255, 255, 255)"}
+theme-toggle-values: {"before": {"theme": "dark", "label": "Dark theme", "pressed": "true"}, "after": {"theme": "light", "label": "Dark theme", "pressed": "false"}}
+theme-toggle-name-pressed: PASS {"before": {"theme": "dark", "label": "Dark theme", "pressed": "true"}, "after": {"theme": "light", "label": "Dark theme", "pressed": "false"}}
+evidence-console-and-network-errors: PASS []
+evidence-unresolved: 0 []
+evidence-failures: 0 []

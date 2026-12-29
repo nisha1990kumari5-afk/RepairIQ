@@ -1,0 +1,479 @@
+{
+  "tool": "axe-core 4.10.2",
+  "date": "2026-12-26",
+  "viewport": "390x844 mobile emulation, headless Chrome",
+  "routes": {
+    "iphone13-guide-step1": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 5,
+          "nodes": [
+            {
+              "target": "text[y=\"20\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[y=\"38\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[x=\"142\"]",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[x=\"38\"]",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[y=\"186\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        }
+      ],
+      "passes": 45,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "iphone13-guide-step3": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 5,
+          "nodes": [
+            {
+              "target": "text[y=\"20\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[y=\"38\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[x=\"102\"]",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[x=\"214\"]",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[y=\"188\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        }
+      ],
+      "passes": 45,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "iphone13-guide-step3-light": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 5,
+          "nodes": [
+            {
+              "target": "text[y=\"20\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[y=\"38\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[x=\"102\"]",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[x=\"214\"]",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[y=\"188\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        }
+      ],
+      "passes": 45,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "iphone13-guide-step7": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 5,
+          "nodes": [
+            {
+              "target": "text[y=\"20\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[x=\"184\"]",
+              "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": "text[x=\"191\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": "text[x=\"204\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[y=\"186\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        }
+      ],
+      "passes": 45,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "galaxys23-guide-step1": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 5,
+          "nodes": [
+            {
+              "target": "text[x=\"12\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": ".illus-text-mid[x=\"96\"][y=\"72\"]",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[x=\"112\"][y=\"72\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": ".illus-text-mid[x=\"96\"][y=\"108\"]",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[x=\"112\"][y=\"108\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        }
+      ],
+      "passes": 45,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "galaxys23-guide-step1-light": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 5,
+          "nodes": [
+            {
+              "target": "text[x=\"12\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": ".illus-text-mid[x=\"96\"][y=\"72\"]",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[x=\"112\"][y=\"72\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": ".illus-text-mid[x=\"96\"][y=\"108\"]",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[x=\"112\"][y=\"108\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        }
+      ],
+      "passes": 45,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "galaxys23-guide-step5": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 5,
+          "nodes": [
+            {
+              "target": "text[y=\"20\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[y=\"38\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[x=\"182\"]",
+              "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": "text[x=\"218\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[x=\"246\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            }
+          ]
+        }
+      ],
+      "passes": 45,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "galaxys23-diag-question": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 43,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "galaxys23-diag-stop": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 40,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "galaxys23-diag-service": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 40,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "pixel7-guide-step1": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 5,
+          "nodes": [
+            {
+              "target": "text[y=\"20\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[y=\"38\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": ".illus-marker-text",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[y=\"146\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[y=\"186\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        }
+      ],
+      "passes": 45,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "pixel7-guide-step4": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 5,
+          "nodes": [
+            {
+              "target": "text[y=\"20\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[y=\"38\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[x=\"182\"]",
+              "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": "text[x=\"218\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[x=\"246\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            }
+          ]
+        }
+      ],
+      "passes": 45,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "macbook-guide-step1": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 7,
+          "nodes": [
+            {
+              "target": "text[x=\"12\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": ".illus-text-mid[y=\"72\"][x=\"96\"]",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[y=\"72\"][x=\"112\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": ".illus-text-mid[y=\"108\"][x=\"96\"]",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[y=\"108\"][x=\"112\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": ".illus-text-mid[y=\"144\"][x=\"96\"]",
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": "text[y=\"144\"][x=\"112\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        }
+      ],
+      "passes": 45,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "macbook-guide-step4": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 5,
+          "nodes": [
+            {
+              "target": "text[y=\"20\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[y=\"38\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[x=\"182\"]",
+              "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": "text[x=\"218\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[x=\"246\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            }
+          ]
+        }
+      ],
+      "passes": 45,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "airpods-guide-step1": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 2,
+          "nodes": [
+            {
+              "target": "text[x=\"12\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": ".illus-text-mid",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        }
+      ],
+      "passes": 45,
+      "rules": 104,
+      "version": "4.10.2"
+    },
+    "airpods-guide-step6": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "node_count": 5,
+          "nodes": [
+            {
+              "target": "text[y=\"20\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[y=\"38\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[x=\"182\"]",
+              "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": "text[x=\"218\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": "text[x=\"246\"]",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            }
+          ]
+        }
+      ],
+      "passes": 45,
+      "rules": 104,
+      "version": "4.10.2"
+    }
+  }
+}

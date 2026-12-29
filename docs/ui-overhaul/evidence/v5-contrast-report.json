@@ -1,0 +1,521 @@
+{
+  "report": {
+    "dark": {
+      "stops": [
+        [
+          59,
+          62,
+          52
+        ],
+        [
+          72,
+          72,
+          59
+        ]
+      ],
+      "checked": [
+        {
+          "section": "how-it-works",
+          "tag": "P",
+          "size": 12,
+          "weight": 500,
+          "need": 4.5,
+          "ratio": 6.04,
+          "pass": true,
+          "colour": "rgb(255, 196, 163)",
+          "text": "03 \u00b7 How it works"
+        },
+        {
+          "section": "how-it-works",
+          "tag": "H2",
+          "size": 48,
+          "weight": 400,
+          "need": 3,
+          "ratio": 8.15,
+          "pass": true,
+          "colour": "rgb(244, 240, 232)",
+          "text": "How RepairIQ works"
+        },
+        {
+          "section": "how-it-works",
+          "tag": "P",
+          "size": 16,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.24,
+          "pass": true,
+          "colour": "rgb(201, 194, 181)",
+          "text": "Three steps from problem to plan."
+        },
+        {
+          "section": "how-it-works",
+          "tag": "LI",
+          "size": 16,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 8.15,
+          "pass": true,
+          "colour": "rgb(244, 240, 232)",
+          "text": "1  Search your deviceType a brand or mod"
+        },
+        {
+          "section": "how-it-works",
+          "tag": "H3",
+          "size": 22,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 8.15,
+          "pass": true,
+          "colour": "rgb(244, 240, 232)",
+          "text": "Search your device"
+        },
+        {
+          "section": "how-it-works",
+          "tag": "P",
+          "size": 14,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.24,
+          "pass": true,
+          "colour": "rgb(201, 194, 181)",
+          "text": "Type a brand or model and pick a match."
+        },
+        {
+          "section": "how-it-works",
+          "tag": "LI",
+          "size": 16,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 8.15,
+          "pass": true,
+          "colour": "rgb(244, 240, 232)",
+          "text": "2  Pick the problemChoose the issue you "
+        },
+        {
+          "section": "how-it-works",
+          "tag": "H3",
+          "size": 22,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 8.15,
+          "pass": true,
+          "colour": "rgb(244, 240, 232)",
+          "text": "Pick the problem"
+        },
+        {
+          "section": "how-it-works",
+          "tag": "P",
+          "size": 14,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.24,
+          "pass": true,
+          "colour": "rgb(201, 194, 181)",
+          "text": "Choose the issue you are facing."
+        },
+        {
+          "section": "how-it-works",
+          "tag": "LI",
+          "size": 16,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 8.15,
+          "pass": true,
+          "colour": "rgb(244, 240, 232)",
+          "text": "3  Follow guided stepsWork through clear"
+        },
+        {
+          "section": "how-it-works",
+          "tag": "H3",
+          "size": 22,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 8.15,
+          "pass": true,
+          "colour": "rgb(244, 240, 232)",
+          "text": "Follow guided steps"
+        },
+        {
+          "section": "how-it-works",
+          "tag": "P",
+          "size": 14,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.24,
+          "pass": true,
+          "colour": "rgb(201, 194, 181)",
+          "text": "Work through clear guided steps with saf"
+        },
+        {
+          "section": "safety",
+          "tag": "P",
+          "size": 12,
+          "weight": 500,
+          "need": 4.5,
+          "ratio": 6.04,
+          "pass": true,
+          "colour": "rgb(255, 196, 163)",
+          "text": "05 \u00b7 Safety"
+        },
+        {
+          "section": "safety",
+          "tag": "H2",
+          "size": 48,
+          "weight": 400,
+          "need": 3,
+          "ratio": 8.15,
+          "pass": true,
+          "colour": "rgb(244, 240, 232)",
+          "text": "Safety & privacy"
+        },
+        {
+          "section": "safety",
+          "tag": "P",
+          "size": 14,
+          "weight": 600,
+          "need": 4.5,
+          "ratio": 5.86,
+          "pass": true,
+          "colour": "rgb(243, 199, 123)",
+          "text": "Attempt repairs at your own risk. Consul"
+        },
+        {
+          "section": "safety",
+          "tag": "H3",
+          "size": 22,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.61,
+          "pass": true,
+          "colour": "rgb(138, 216, 196)",
+          "text": "No accounts"
+        },
+        {
+          "section": "safety",
+          "tag": "P",
+          "size": 14,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.24,
+          "pass": true,
+          "colour": "rgb(201, 194, 181)",
+          "text": "Use RepairIQ without signing up. Nothing"
+        },
+        {
+          "section": "safety",
+          "tag": "H3",
+          "size": 22,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.61,
+          "pass": true,
+          "colour": "rgb(138, 216, 196)",
+          "text": "No tracking"
+        },
+        {
+          "section": "safety",
+          "tag": "P",
+          "size": 14,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.24,
+          "pass": true,
+          "colour": "rgb(201, 194, 181)",
+          "text": "No analytics, no pixels, no third-party "
+        },
+        {
+          "section": "safety",
+          "tag": "H3",
+          "size": 22,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.61,
+          "pass": true,
+          "colour": "rgb(138, 216, 196)",
+          "text": "Nothing uploaded"
+        },
+        {
+          "section": "safety",
+          "tag": "P",
+          "size": 14,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.24,
+          "pass": true,
+          "colour": "rgb(201, 194, 181)",
+          "text": "The app runs fully client-side. Nothing "
+        },
+        {
+          "section": "safety",
+          "tag": "P",
+          "size": 14,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.24,
+          "pass": true,
+          "colour": "rgb(201, 194, 181)",
+          "text": "RepairIQ works entirely in your browser."
+        }
+      ]
+    },
+    "light": {
+      "stops": [
+        [
+          236,
+          227,
+          212
+        ],
+        [
+          237,
+          226,
+          208
+        ]
+      ],
+      "checked": [
+        {
+          "section": "how-it-works",
+          "tag": "P",
+          "size": 12,
+          "weight": 500,
+          "need": 4.5,
+          "ratio": 7.31,
+          "pass": true,
+          "colour": "rgb(124, 45, 18)",
+          "text": "03 \u00b7 How it works"
+        },
+        {
+          "section": "how-it-works",
+          "tag": "H2",
+          "size": 48,
+          "weight": 400,
+          "need": 3,
+          "ratio": 12.16,
+          "pass": true,
+          "colour": "rgb(32, 37, 33)",
+          "text": "How RepairIQ works"
+        },
+        {
+          "section": "how-it-works",
+          "tag": "P",
+          "size": 16,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.48,
+          "pass": true,
+          "colour": "rgb(83, 91, 84)",
+          "text": "Three steps from problem to plan."
+        },
+        {
+          "section": "how-it-works",
+          "tag": "LI",
+          "size": 16,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 12.16,
+          "pass": true,
+          "colour": "rgb(32, 37, 33)",
+          "text": "1  Search your deviceType a brand or mod"
+        },
+        {
+          "section": "how-it-works",
+          "tag": "H3",
+          "size": 22,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 12.16,
+          "pass": true,
+          "colour": "rgb(32, 37, 33)",
+          "text": "Search your device"
+        },
+        {
+          "section": "how-it-works",
+          "tag": "P",
+          "size": 14,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.48,
+          "pass": true,
+          "colour": "rgb(83, 91, 84)",
+          "text": "Type a brand or model and pick a match."
+        },
+        {
+          "section": "how-it-works",
+          "tag": "LI",
+          "size": 16,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 12.16,
+          "pass": true,
+          "colour": "rgb(32, 37, 33)",
+          "text": "2  Pick the problemChoose the issue you "
+        },
+        {
+          "section": "how-it-works",
+          "tag": "H3",
+          "size": 22,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 12.16,
+          "pass": true,
+          "colour": "rgb(32, 37, 33)",
+          "text": "Pick the problem"
+        },
+        {
+          "section": "how-it-works",
+          "tag": "P",
+          "size": 14,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.48,
+          "pass": true,
+          "colour": "rgb(83, 91, 84)",
+          "text": "Choose the issue you are facing."
+        },
+        {
+          "section": "how-it-works",
+          "tag": "LI",
+          "size": 16,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 12.16,
+          "pass": true,
+          "colour": "rgb(32, 37, 33)",
+          "text": "3  Follow guided stepsWork through clear"
+        },
+        {
+          "section": "how-it-works",
+          "tag": "H3",
+          "size": 22,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 12.16,
+          "pass": true,
+          "colour": "rgb(32, 37, 33)",
+          "text": "Follow guided steps"
+        },
+        {
+          "section": "how-it-works",
+          "tag": "P",
+          "size": 14,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.48,
+          "pass": true,
+          "colour": "rgb(83, 91, 84)",
+          "text": "Work through clear guided steps with saf"
+        },
+        {
+          "section": "safety",
+          "tag": "P",
+          "size": 12,
+          "weight": 500,
+          "need": 4.5,
+          "ratio": 7.31,
+          "pass": true,
+          "colour": "rgb(124, 45, 18)",
+          "text": "05 \u00b7 Safety"
+        },
+        {
+          "section": "safety",
+          "tag": "H2",
+          "size": 48,
+          "weight": 400,
+          "need": 3,
+          "ratio": 12.16,
+          "pass": true,
+          "colour": "rgb(32, 37, 33)",
+          "text": "Safety & privacy"
+        },
+        {
+          "section": "safety",
+          "tag": "P",
+          "size": 14,
+          "weight": 600,
+          "need": 4.5,
+          "ratio": 5.53,
+          "pass": true,
+          "colour": "rgb(146, 64, 14)",
+          "text": "Attempt repairs at your own risk. Consul"
+        },
+        {
+          "section": "safety",
+          "tag": "H3",
+          "size": 22,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.92,
+          "pass": true,
+          "colour": "rgb(17, 94, 89)",
+          "text": "No accounts"
+        },
+        {
+          "section": "safety",
+          "tag": "P",
+          "size": 14,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.48,
+          "pass": true,
+          "colour": "rgb(83, 91, 84)",
+          "text": "Use RepairIQ without signing up. Nothing"
+        },
+        {
+          "section": "safety",
+          "tag": "H3",
+          "size": 22,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.92,
+          "pass": true,
+          "colour": "rgb(17, 94, 89)",
+          "text": "No tracking"
+        },
+        {
+          "section": "safety",
+          "tag": "P",
+          "size": 14,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.48,
+          "pass": true,
+          "colour": "rgb(83, 91, 84)",
+          "text": "No analytics, no pixels, no third-party "
+        },
+        {
+          "section": "safety",
+          "tag": "H3",
+          "size": 22,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.92,
+          "pass": true,
+          "colour": "rgb(17, 94, 89)",
+          "text": "Nothing uploaded"
+        },
+        {
+          "section": "safety",
+          "tag": "P",
+          "size": 14,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.48,
+          "pass": true,
+          "colour": "rgb(83, 91, 84)",
+          "text": "The app runs fully client-side. Nothing "
+        },
+        {
+          "section": "safety",
+          "tag": "P",
+          "size": 14,
+          "weight": 400,
+          "need": 4.5,
+          "ratio": 5.48,
+          "pass": true,
+          "colour": "rgb(83, 91, 84)",
+          "text": "RepairIQ works entirely in your browser."
+        }
+      ]
+    }
+  },
+  "failures": []
+}

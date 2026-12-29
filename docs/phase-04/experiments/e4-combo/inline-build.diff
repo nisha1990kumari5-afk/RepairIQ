@@ -1,0 +1,16 @@
+diff --git a/scripts/inline-build.mjs b/C:/Users/Nagendra/AppData/Local/Temp/repairiq-phase04-combo/scripts/inline-build.mjs
+index 6c301e4..ad275b0 100644
+--- a/scripts/inline-build.mjs
++++ b/C:/Users/Nagendra/AppData/Local/Temp/repairiq-phase04-combo/scripts/inline-build.mjs
+@@ -125,6 +125,11 @@ const compactMarkup = (part) => part
+   .replace(/(<\/(?:div|section|header|footer|main|nav|ul|ol|li|dl|h[1-6]|p|dialog|form)>)\s+(?=<)/g, '$1');
+ out = out.split(/(<(?:style|script)\b[^>]*>[\s\S]*?<\/(?:style|script)>)/g)
+   .map((part, i) => (i % 2 ? part : compactMarkup(part))).join('');
++// Experimental optional end-tag compaction (HTML5 optional tags only, markup parts).
++out = out.split(/(<(?:style|script)\b[^>]*>[\s\S]*?<\/(?:style|script)>)/g)
++  .map((part, i) => (i % 2 ? part : part
++    .replace(/<\/(li|dt|dd)>(?=\s*<(?:li|dt|dd)\b|\s*<\/(?:ul|ol|dl)>)/gi, '')
++    .replace(/<\/p>(?=\s*<(?:address|article|aside|blockquote|details|div|dl|fieldset|figcaption|figure|footer|form|h[1-6]|header|hgroup|hr|main|menu|nav|ol|p|pre|section|table|ul)\b|\s*<\/(?:div|section|header|footer|main|nav|li|td|th|dialog|form|aside|article|blockquote|details|fieldset|figcaption|figure|h[1-6])>)/gi, ''))).join('');
+ 
+ // 5c. Re-check local references on the markup actually written (quoted or not).
+ const localRefsAfter = out.split(/(<(?:style|script)\b[^>]*>[\s\S]*?<\/(?:style|script)>)/g)

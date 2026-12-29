@@ -1,0 +1,75 @@
+{
+  "version": "13.9.1",
+  "tag": "split",
+  "preset": "mobile-default",
+  "routes": {
+    "home": {
+      "scores": {
+        "performance": 64,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 2227.77045,
+        "lcp": 2227.77045,
+        "tbt": 7682.5,
+        "cls": 0,
+        "si": 4454.2941597744575,
+        "tti": 10438.72045,
+        "pt": null
+      }
+    },
+    "device": {
+      "scores": {
+        "performance": 75,
+        "accessibility": 96,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 1278.81925,
+        "lcp": 2722.45775,
+        "tbt": 938,
+        "cls": 0,
+        "si": 2428.7243982423706,
+        "tti": 2754.3390875000005,
+        "pt": null
+      }
+    },
+    "guide": {
+      "scores": {
+        "performance": 72,
+        "accessibility": 96,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 1167.6648,
+        "lcp": 1167.6648,
+        "tbt": 2077.5838,
+        "cls": 0,
+        "si": 2593.6032853550496,
+        "tti": 3792.322620000001,
+        "pt": null
+      }
+    },
+    "diagnostic-question": {
+      "scores": {
+        "performance": 44,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 2991.5294590742988,
+        "lcp": 4348.029459074299,
+        "tbt": 4767.5,
+        "cls": 0,
+        "si": 6761.454174370128,
+        "tti": 8161.5794590743,
+        "pt": null
+      }
+    }
+  }
+}

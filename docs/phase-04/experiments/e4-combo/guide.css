@@ -1,0 +1,440 @@
+/* ============================================================
+   Device view, guide view, step engine, not-found.
+   Industrial Editorial tokens only. Safety content is never hidden
+   behind disclosure widgets — it always renders expanded.
+   ============================================================ */
+
+.guide-back {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.guide-status {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-warning-ink);
+  background: var(--chip-med-bg);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 55%, transparent);
+  border-radius: var(--radius-card);
+}
+
+.guide-title,
+.device-view-title {
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 1.2rem + 2vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.guide-sub,
+.device-view-model {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.guide-symptom,
+.device-view-tagline {
+  margin-top: var(--space-2);
+  max-width: 44rem;
+  color: var(--color-text-muted);
+}
+
+/* Compact manual spec strip (not KPI cards): inline label + value rows. */
+.guide-meta {
+  display: grid;
+  gap: 0;
+  margin-top: var(--space-4);
+  border-block: 1px solid var(--color-border);
+}
+
+.guide-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.guide-meta-row + .guide-meta-row { border-top: 1px dashed var(--color-border); }
+
+.guide-meta-row dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.guide-meta-row dd { font-size: var(--text-sm); font-weight: var(--weight-medium); }
+
+.guide-section {
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.guide-section h3 {
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  margin-bottom: var(--space-3);
+}
+
+.guide-section h4 {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-2);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+}
+
+.guide-list {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.guide-safety {
+  border: 2px solid var(--color-warning);
+}
+
+.guide-warnings li {
+  font-weight: var(--weight-medium);
+}
+
+.guide-progress {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.guide-progressbar {
+  height: 0.5rem;
+  margin-block: var(--space-3);
+  background: var(--color-surface-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.guide-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--color-btn-primary);
+}
+
+.guide-step-title {
+  margin-top: var(--space-2);
+}
+
+/* Copy and diagram stay in DOM order on narrow screens. Roomy viewports
+   opt into two columns without changing focus or reading order. */
+.guide-step-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.guide-step-copy { min-width: 0; }
+
+.guide-risk {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-primary);
+  margin-top: var(--space-1);
+}
+
+.guide-instruction {
+  margin-top: var(--space-3);
+  font-size: var(--text-h4);
+  line-height: 1.5;
+}
+
+.guide-why {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.guide-step-stop {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-danger-ink);
+  background: var(--chip-high-bg);
+  border: 1px solid color-mix(in srgb, var(--color-danger) 45%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.guide-outcome {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-3);
+  border-radius: var(--radius-sm);
+}
+
+.guide-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.guide-index {
+  margin-top: var(--space-5);
+  display: grid;
+  gap: var(--space-1);
+  counter-reset: guide-step;
+}
+
+.guide-index li {
+  counter-increment: guide-step;
+}
+
+.guide-index a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.guide-index a::before {
+  content: counter(guide-step);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  margin-inline-end: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.guide-index li.is-current a {
+  background: var(--color-surface-3);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+}
+
+.guide-status-line {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.device-problem-list {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.device-problem {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.device-problem-top,
+.device-problem-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.problem-title {
+  font-weight: var(--weight-semibold);
+  margin-inline-end: auto;
+}
+
+.guide-status-chip {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+
+/* --- Phase 02: device/problem discovery states --- */
+.device-view-notice {
+  margin-top: var(--space-3);
+  max-width: 46rem;
+  color: var(--color-text-muted);
+}
+
+.device-view-notice + h3 {
+  margin-top: var(--space-5);
+}
+
+.guide-source-brief {
+  margin-top: var(--space-3);
+  max-width: 46rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.problem-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.problem-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.problem-symptom {
+  margin-top: var(--space-3);
+  max-width: 44rem;
+}
+
+.problem-guidance .guide-status {
+  margin-top: var(--space-4);
+}
+
+.problem-guidance > p + p {
+  margin-top: var(--space-3);
+}
+
+.problem-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.problem-other {
+  margin-top: var(--space-4);
+}
+
+.notfound-title {
+  margin-top: var(--space-3);
+  font-size: var(--text-h2);
+}
+
+/* --- Milestone 3: illustrations, disclosure, mobile step focus --- */
+.guide-illustration {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  max-width: 100%;
+}
+.guide-illustration figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+.illus-svg { display: block; width: 100%; height: auto; max-width: 26rem; margin-inline: auto; }
+.illus-shape { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 2; }
+.illus-screen { fill: var(--color-surface-3); stroke: var(--color-border-strong); stroke-width: 1.5; }
+.illus-fill, .illus-port { fill: var(--color-primary); stroke: none; }
+.illus-line { stroke: var(--color-text); stroke-width: 2; fill: none; }
+.illus-cable { stroke: var(--color-primary); stroke-width: 3; fill: none; }
+.illus-arrow { stroke: var(--color-primary); stroke-width: 2.5; fill: none; }
+.illus-danger { stroke: var(--color-danger); stroke-width: 3; fill: none; }
+.illus-ok { fill: var(--chip-low-bg); stroke: var(--color-success-ink); stroke-width: 2; }
+.illus-marker { fill: var(--color-btn-primary); stroke: var(--color-surface); stroke-width: 1.5; }
+.illus-marker-text { fill: var(--color-on-btn-primary); font-size: 0.8rem; font-weight: 700; text-anchor: middle; }
+.illus-text { fill: var(--color-text); font-size: 0.86rem; font-family: var(--font-mono); }
+.illus-text-mid { text-anchor: middle; font-size: 0.76rem; }
+.illus-fallback {
+  padding: var(--space-4); text-align: center; color: var(--color-text-muted);
+  border: 2px dashed var(--color-border-strong); border-radius: var(--radius-sm);
+}
+.guide-disclosure > summary {
+  min-height: 44px; display: flex; align-items: center; gap: var(--space-2);
+  font-weight: var(--weight-semibold); font-size: var(--text-h4); cursor: pointer;
+  /* Clearance for the focus ring under the header and the sticky mobile nav. */
+  scroll-margin-block: calc(var(--header-h) + var(--space-3)) 5rem;
+}
+/* Space between the sticky prev/next bar and the "All steps" disclosure so
+   the summary focus ring is not clipped by the nav. */
+.guide-engine > .guide-disclosure { margin-top: var(--space-5); }
+.guide-disclosure h3 {
+  margin-top: var(--space-4); margin-bottom: var(--space-2);
+  font-size: var(--text-h4); font-weight: var(--weight-semibold);
+}
+.guide-disclosure > summary::before { content: "▸"; color: var(--color-primary); }
+.guide-disclosure[open] > summary::before { content: "▾"; }
+.guide-disclosure > :not(summary) { margin-top: var(--space-3); }
+
+/* Phone-like viewports: phones in portrait AND short landscape phones
+   (e.g. 844x390) where a 768px-wide desktop layout wastes the screen. */
+@media (min-width: 768px) and (min-height: 501px) {
+  .guide-step-layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+    gap: var(--space-5);
+  }
+}
+
+/* Short landscape always keeps the instruction and diagram in one column,
+   including wide but short browser windows. */
+@media (max-height: 500px) {
+  .guide-step-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 767px), (max-width: 1023px) and (max-height: 500px) {
+  .guide-section { padding: var(--space-3); }
+  /* Let the diagram use nearly the full column width on phones so its
+     labels stay legible at 320–390px. */
+  .guide-illustration { margin-inline: calc(var(--space-2) * -1); padding: var(--space-2) var(--space-3); }
+  /* DOM order IS the mobile order (head → prep(closed) → safety → step →
+     completion/notes → sources): no CSS flex `order`, so keyboard focus
+     order always matches visual order. Prep is a compact closed summary. */
+  .guide-nav {
+    position: sticky; bottom: var(--space-2); z-index: 5;
+    padding: var(--space-2); background: var(--color-surface);
+    border: 1px solid var(--color-border-strong); border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  /* Single-line buttons at 320–360px (wrapped to 60px before). */
+  .guide-nav .btn {
+    flex: 1 1 0; min-width: 0; min-height: 48px;
+    padding-inline: var(--space-3); font-size: var(--text-sm); white-space: nowrap;
+  }
+  .guide-instruction { font-size: var(--text-body); }
+}
+
+/* --- Phase 03: interactive diagnostic paths (reuses guide/progress/action primitives) --- */
+.device-view-title + .guide-status { margin-top: var(--space-3); }
+.diag-q { margin-top: var(--space-2); font-size: var(--text-h3); scroll-margin-top: 3rem; }
+.diag-opts { border: 0; padding: 0; margin-top: var(--space-4); display: grid; gap: var(--space-2); min-width: 0; }
+.diag-opt { display: flex; align-items: center; gap: var(--space-3); min-height: var(--touch-target); padding: var(--space-2) var(--space-3); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); cursor: pointer; }
+.diag-opt:focus-within { outline: var(--border-strong-width) solid var(--color-focus); outline-offset: 2px; }
+.diag-opt input { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; accent-color: var(--color-btn-primary); }
+.diag-err { margin-top: var(--space-3); color: var(--color-danger-ink); font-weight: var(--weight-semibold); }
+.diag-stop, .diag-service, .diag-resolved { border: 1px solid color-mix(in srgb, currentColor 45%, transparent); }
+.diag-stop { color: var(--color-danger-ink); background: var(--chip-high-bg); }
+.diag-service { color: var(--color-warning-ink); background: var(--chip-med-bg); }
+.diag-resolved { color: var(--color-success-ink); background: var(--chip-low-bg); }
+@media (max-height: 500px) {
+  #problem-view .section { padding-block: var(--space-2); }
+  #problem-view .guide-status { padding: var(--space-1) var(--space-3); }
+  #problem-view .device-view-title { margin-top: var(--space-2); }
+  #problem-view .guide-section { margin-top: var(--space-3); }
+}
+@media (forced-colors: active) { .diag-opt, .guide-outcome { border: 1px solid ButtonText; } }
+/* --- Phase 04 preflight prototype: local-only photo check --- */
+.photo-pick { position: relative; overflow: hidden; }
+.photo-file { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.photo-pick:focus-within { outline: var(--border-strong-width) solid var(--color-focus); outline-offset: 3px; }
+.photo-preview { display: block; max-width: 100%; max-height: 60vh; margin: var(--space-4) 0; background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+.photo-form, .photo-result { margin-top: var(--space-4); }

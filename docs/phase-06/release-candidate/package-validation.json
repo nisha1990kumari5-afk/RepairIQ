@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-27",
+  "artifact": "index.html",
+  "bytes": 142465,
+  "sha256": "6cf6ea2c3e4cb9f74660a6af0c224019fdb718575d98e2e07809275c766a577c",
+  "matches_dist": true,
+  "hard_gate_bytes": 153600,
+  "hard_gate_headroom": 11135,
+  "preferred_threshold_bytes": 150000,
+  "preferred_headroom": 7535,
+  "multi_part_upload_required": false,
+  "single_file": true,
+  "dist_files": [
+    "index.html"
+  ],
+  "local_asset_refs": [],
+  "external_urls": [
+    "http://www.w3.org/2000/svg",
+    "https://support.apple.com/en-us/108805"
+  ],
+  "script_tags": 2,
+  "style_tags": 1,
+  "innerHTML_occurrences": 0,
+  "multi_part_verification": {
+    "pass": true,
+    "part1_size": 120100,
+    "part2_size": 32632,
+    "reconstruction_matches": true,
+    "note": "Multi-part upload verified locally on earlier build (152,732 B). Current build (142,465 B) is under preferred threshold — single-call upload available."
+  }
+}

@@ -1,0 +1,70 @@
+/* ============================================================
+   Exploded view — numbered field notes beside the spatial study.
+   ============================================================ */
+
+#exploded {
+  overflow: clip;
+  background: var(--color-surface-2);
+  border-block: 1px solid var(--color-border);
+}
+
+.exploded-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.explode-labels {
+  display: grid;
+  gap: 0;
+  counter-reset: repair-layer;
+  border-top: var(--border-strong-width) solid var(--color-border-strong);
+}
+
+.explode-label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-4) var(--space-2);
+  background: transparent;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.explode-label .num {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-primary);
+}
+
+.explode-label h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+}
+
+.explode-label p {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.explode-hint {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-top: 1px dashed var(--color-border-strong);
+}
+
+@media (min-width: 1024px) {
+  .exploded-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(var(--space-6), 5vw, var(--space-8));
+  }
+}

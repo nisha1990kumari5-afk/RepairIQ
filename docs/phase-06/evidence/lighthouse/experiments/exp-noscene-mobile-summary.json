@@ -1,0 +1,24 @@
+{
+  "version": "13.9.1",
+  "tag": "exp-noscene",
+  "preset": "mobile-default",
+  "routes": {
+    "home": {
+      "scores": {
+        "performance": 69,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 1452.9175500000001,
+        "lcp": 1452.9175500000001,
+        "tbt": 2360.5,
+        "cls": 0,
+        "si": 4382.479820000329,
+        "tti": 4114.46755,
+        "pt": null
+      }
+    }
+  }
+}

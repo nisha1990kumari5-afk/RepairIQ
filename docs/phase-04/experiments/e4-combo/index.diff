@@ -1,0 +1,29 @@
+diff --git a/index.html b/C:/Users/Nagendra/AppData/Local/Temp/repairiq-phase04-combo/index.html
+index 38e347b..f9e4a4a 100644
+--- a/index.html
++++ b/C:/Users/Nagendra/AppData/Local/Temp/repairiq-phase04-combo/index.html
+@@ -375,23 +375,6 @@
+     </div>
+   </footer>
+ 
+-  <!-- ============ DEVICE DIALOG ============ -->
+-  <dialog class="device-dialog" id="device-dialog" aria-labelledby="dialog-title">
+-    <div class="dialog-inner">
+-      <div class="dialog-top">
+-        <p class="dialog-pill" id="dialog-pill"></p>
+-        <button type="button" class="icon-btn dialog-close" id="dialog-close" aria-label="Close dialog">
+-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+-            <path d="M6 6l12 12M18 6L6 18" />
+-          </svg>
+-        </button>
+-      </div>
+-      <h2 id="dialog-title" tabindex="-1"></h2>
+-      <p class="dialog-model" id="dialog-model"></p>
+-      <p class="micro-label dialog-list-label">Listed issues</p>
+-      <ul class="dialog-problems" id="dialog-problems"></ul>
+-      <p class="dialog-notice" id="dialog-notice"></p>
+-    </div>
+-  </dialog>
++
+ </body>
+ </html>

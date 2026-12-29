@@ -1,0 +1,13 @@
+# RepairIQ SwiftShader readback check (Work Order C)
+# command: python -I scripts/gl-readback-check.py
+# exit: 0 (final run; one earlier run of the same build also exited 0)
+# headless Chrome without --disable-gpu, with --use-angle=swiftshader --enable-unsafe-swiftshader
+# dist/index.html = 138535 bytes
+gl-renderer-kind: software GL (SwiftShader)
+gl-renderer-info: {"vendor": "WebKit", "renderer": "WebKit WebGL", "unmaskedVendor": "Google Inc. (Google)", "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}
+gl-readback-1440x1000: PASS {"hero": [464, 356], "explode": [508, 636], "sizesDiffer": true, "states": ["ready", "ready"], "heroBands": {"top": {"uniq": 1, "nonbg": 0, "total": 5568}, "mid": {"uniq": 24, "nonbg": 2618, "total": 5568}, "bottom": {"uniq": 1, "nonbg": 0, "total": 5568}}, "explodeBands": {"top": {"uniq": 5, "nonbg": 182, "total": 6096}, "mid": {"uniq": 37, "nonbg": 1824, "total": 6096}, "bottom": {"uniq": 5, "nonbg": 325, "total": 6096}}}
+gl-readback-1024x900: PASS {"hero": [408, 356], "explode": [476, 596], "sizesDiffer": true, "states": ["ready", "ready"], "heroBands": {"top": {"uniq": 1, "nonbg": 0, "total": 4896}, "mid": {"uniq": 24, "nonbg": 2568, "total": 4896}, "bottom": {"uniq": 1, "nonbg": 0, "total": 4896}}, "explodeBands": {"top": {"uniq": 5, "nonbg": 191, "total": 5712}, "mid": {"uniq": 33, "nonbg": 1712, "total": 5712}, "bottom": {"uniq": 5, "nonbg": 324, "total": 5712}}}
+gl-readback-390x844: PASS {"hero": [354, 296], "explode": [354, 444], "sizesDiffer": true, "states": ["ready", "ready"], "heroBands": {"top": {"uniq": 1, "nonbg": 0, "total": 4071}, "mid": {"uniq": 15, "nonbg": 2079, "total": 4071}, "bottom": {"uniq": 1, "nonbg": 0, "total": 4071}}, "explodeBands": {"top": {"uniq": 5, "nonbg": 184, "total": 4248}, "mid": {"uniq": 31, "nonbg": 1278, "total": 4248}, "bottom": {"uniq": 5, "nonbg": 266, "total": 4248}}}
+gl-console-and-network-errors: PASS []
+orientation: UNPROVEN - non-blank readback at unequal canvas sizes does not prove upright sub-rect copy or physical-GPU pixels (F-3D-1).
+gl-readback-failures: 0 []
