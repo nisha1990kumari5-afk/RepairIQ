@@ -133,9 +133,10 @@ test('each scroll interval opens a new gap and reverses exactly', async ({ page 
       const section = document.querySelector('#exploded');
       const start = scrollY + section.getBoundingClientRect().top - document.querySelector('header').offsetHeight;
       const length = section.offsetHeight - document.querySelector('.stage').offsetHeight;
-      scrollTo({top: start + p * length / 100, behavior: 'instant'});
+      scrollTo({top: p === 0 ? start - 2 : start + p * length / 100, behavior: 'instant'});
     }, percent);
-    await expect.poll(async () => Math.abs(Number(await page.inputValue('#spread')) - percent)).toBeLessThan(.2);
+    if (percent === 0) await expect(page.locator('#spread')).toHaveValue('0');
+    else await expect.poll(async () => Math.abs(Number(await page.inputValue('#spread')) - percent)).toBeLessThan(.2);
     return page.locator('#diagram [data-layer]').evaluateAll(nodes => {
       const y = nodes.map(node => node.transform.baseVal.getItem(0).matrix.f);
       return [y[3]-y[4], y[2]-y[3], y[1]-y[2], y[0]-y[1]];
