@@ -1,0 +1,74 @@
+import { test, expect } from '@playwright/test';
+
+test('quick search preserves guide position when dismissed, then opens a device', async ({ page }) => {
+  const url = '/#/devices/phones/apple-iphone-13/problems/p-iphone13-port/guide/steps/4';
+  await page.goto(url);
+  await expect(page.locator('#guide-heading')).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 155));
+  const y = await page.evaluate(() => scrollY);
+  await page.keyboard.press('Control+k');
+  await expect(page.locator('#lookup')).toBeFocused();
+  await page.fill('#lookup', 'missingmodel123');
+  await expect(page.locator('#found-count')).toContainText('No matches');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#finder')).toBeHidden();
+  expect(page.url().endsWith(url)).toBe(true);
+  expect(await page.evaluate(() => scrollY)).toBe(y);
+  await page.locator('#quick-open').click();
+  await page.fill('#lookup', 'pixel');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#device-heading')).toContainText('Pixel 7');
+});
+
+test('sample query and category shortcuts use the live catalogue', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.examples button').first().click();
+  await expect(page.locator('#search-suggestions')).toBeVisible();
+  for (const id of ['laptops', 'headphones', 'phones']) {
+    await page.locator('[data-browse="' + id + '"]').click();
+    await expect(page.locator('#tab-' + id)).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#search-input')).toHaveValue('');
+    await expect(page.locator('#device-grid .card-photo')).toHaveCount(3);
+  }
+});
+
+test('hotspots jump to the matching chapters with keyboard focus', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  for (const [index, text] of ['display', 'Logic board', 'Battery', 'charging port'].entries()) {
+    await page.locator('.pins button').nth(index).click();
+    await expect(page.locator('.chapters button').nth(index)).toBeFocused();
+    await expect(page.locator('#part')).toContainText(text);
+    await expect(page.locator('#part')).toBeInViewport();
+  }
+  await expect(page.locator('#scene canvas')).toHaveCount(0);
+});
+
+test('blocked Three.js leaves the chapter controls usable', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.route('**/three-*.js', route => route.abort());
+  await page.goto('/');
+  await page.locator('.pins button').nth(2).click();
+  await expect(page.locator('#hint')).toContainText('3D unavailable');
+  await expect(page.locator('#desc')).toContainText('swollen battery');
+  await page.locator('.chapters button').last().click();
+  await expect(page.locator('#part')).toContainText('charging port');
+});
+
+test('scrolling separates and reassembles the phone', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await page.locator('.tour').click();
+  await expect(page.locator('#exploded')).toBeInViewport();
+  await expect(page.locator('#part')).toContainText('display');
+  const scroll = progress => page.evaluate(p => {
+    const section = document.getElementById('exploded');
+    const distance = section.offsetHeight - section.querySelector('.stage').offsetHeight;
+    scrollTo(0, scrollY + section.getBoundingClientRect().top - document.querySelector('header').offsetHeight + distance * p);
+  }, progress);
+  await scroll(2 / 3);
+  await expect(page.locator('#part')).toHaveText('Battery');
+  await scroll(0);
+  await expect(page.locator('#part')).toContainText('display');
+});

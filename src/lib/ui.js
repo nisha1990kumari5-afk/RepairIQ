@@ -8,11 +8,6 @@ import { getGuide } from '../data/guides.js';
 import { searchDevices, normalize } from './search.js';
 import { initSearch } from './search-ui.js';
 import { navigateToDevice } from './router.js';
-import iphone13HeroUrl from '../assets/images/iphone13-hero.webp?url';
-import galaxys23HeroUrl from '../assets/images/galaxys23-hero.webp?url';
-import xps13HeroUrl from '../assets/images/xps13-hero.webp?url';
-import airpods2HeroUrl from '../assets/images/airpods2-hero.webp?url';
-import t14HeroUrl from '../assets/images/t14-hero.webp?url';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const MAX_QUERY = 80;
@@ -65,7 +60,7 @@ function initTheme() {
     const dark = theme === 'dark';
     document.documentElement.setAttribute('data-theme', theme);
     btn.setAttribute('aria-pressed', String(dark));
-    if (meta) meta.setAttribute('content', dark ? '#171A17' : '#F4F0E8');
+    if (meta) meta.setAttribute('content', dark ? '#10131c' : '#ffffff');
     requestAnimationFrame(() => window.dispatchEvent(new CustomEvent('repairiq:theme-change')));
   };
 
@@ -251,6 +246,18 @@ function arrowIcon() {
   return svg;
 }
 
+const CARD_ART = {
+  'apple-iphone-13': '0% 0%',
+  'samsung-galaxy-s23': '50% 0%',
+  'google-pixel-7': '100% 0%',
+  'apple-macbook-air-m1': '0% 50%',
+  'dell-xps-13': '50% 50%',
+  'lenovo-thinkpad-t14': '100% 50%',
+  'apple-airpods-pro-2': '0% 100%',
+  'sony-wh-1000xm5': '50% 100%',
+  'bose-qc-45': '100% 100%'
+};
+
 function deviceCard(device) {
   const item = document.createElement('li');
   item.className = 'device-card-item';
@@ -260,22 +267,14 @@ function deviceCard(device) {
   button.className = 'device-card';
   button.dataset.deviceId = device.id;
 
-  // Device photo (where available)
-  const photoMap = {
-    'apple-iphone-13': iphone13HeroUrl,
-    'samsung-galaxy-s23': galaxys23HeroUrl,
-    'dell-xps-13': xps13HeroUrl,
-    'apple-airpods-pro-2': airpods2HeroUrl,
-    'lenovo-thinkpad-t14': t14HeroUrl,
-  };
-  const photoUrl = photoMap[device.id];
-  if (photoUrl) {
-    const img = document.createElement('img');
-    img.className = 'card-photo';
-    img.src = photoUrl;
-    img.alt = `${device.name} — product photograph`;
-    img.loading = 'lazy';
-    button.append(img);
+  // The sprite is decorative. Model names and problem counts come from the catalogue.
+  const tile = CARD_ART[device.id];
+  if (tile) {
+    const art = document.createElement('span');
+    art.className = 'card-photo';
+    art.setAttribute('aria-hidden', 'true');
+    art.style.backgroundPosition = tile;
+    button.append(art);
     button.classList.add('has-photo');
   }
 

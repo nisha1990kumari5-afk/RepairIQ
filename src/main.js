@@ -16,8 +16,10 @@ import './styles/motion.css';
 import './styles/scene.css';
 import './styles/interactions.css';
 
+import { initStory } from './lib/exploded-view-trigger.js';
+import { initStudio } from './lib/studio.js';
 import { initUI } from './lib/ui.js';
-import { initScrollProgress, initReveal, initScenes, initWorldGate } from './lib/motion.js';
+import { initScrollProgress, initReveal, initWorldGate } from './lib/motion.js';
 import { initMicro } from './lib/micro.js';
 import { initRouter } from './lib/router.js';
 
@@ -37,7 +39,8 @@ function boot() {
   // Isolated so one failure cannot leave content stuck invisible.
   track(initReveal, 'RepairIQ: reveal initialization failed');
   track(initScrollProgress, 'RepairIQ: scroll progress initialization failed');
-  track(initScenes, 'RepairIQ: 3D scene initialization failed');
+  track(initStudio, 'RepairIQ: shortcuts failed');
+  track(initStory, 'RepairIQ: 3D scene initialization failed');
   track(initWorldGate, 'RepairIQ: world initialization failed');
   track(initMicro, 'RepairIQ: micro-interaction initialization failed');
   track(initRouter, 'RepairIQ: router initialization failed');

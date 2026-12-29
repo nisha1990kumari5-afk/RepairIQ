@@ -202,3 +202,36 @@
   --shadow-button-hover: 0 4px 0 0 var(--burnt-900);
   --shadow-focus: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-focus);
 }
+
+/* Studio surfaces. Leave warning, status and severity colours independent. */
+:root {
+  --font-display:var(--font-sans);
+  --container-max:86rem;
+  --radius-card:1.25rem;
+  --radius-btn:.9rem;
+  --tracking-display:-.055em;
+  --shadow-card:0 8px 24px #08113009;
+  --shadow-button:none;
+  --shadow-button-hover:0 6px 12px #00143a1a;
+}
+:root[data-theme=light] {
+  --color-bg:#fff; --color-bg-deep:#f3f6fb;
+  --color-surface:#fff; --color-surface-2:#f4f6fa; --color-surface-3:#e7ecf7;
+  --color-text:#090e1a; --color-text-muted:#455069;
+  --color-border:#7b869c; --color-border-strong:#d7deea;
+  --color-primary:#143ef6; --color-primary-hover:#122fc3; --color-primary-active:#122385;
+  --color-on-btn-primary:#fff; --color-focus:#123ce6;
+}
+:root[data-theme=dark] {
+  --color-bg:#10131c; --color-bg-deep:#0a0e16;
+  --color-surface:#171d2a; --color-surface-2:#1b2130; --color-surface-3:#293143;
+  --color-text:#f5f7ff; --color-text-muted:#c4cce0;
+  --color-border:#8592a9; --color-border-strong:#384258;
+  --color-primary:#9bc2ff; --color-primary-hover:#c4d8ff; --color-primary-active:#e3edff;
+  --color-on-btn-primary:#0b1a32; --color-focus:#a1cdff;
+}
+:root[data-theme] {
+  --color-btn-primary:var(--color-primary); --color-btn-primary-hover:var(--color-primary-hover);
+  --color-btn-primary-active:var(--color-primary-active); --color-accent:var(--color-primary);
+  --card-border:var(--color-border-strong);
+}

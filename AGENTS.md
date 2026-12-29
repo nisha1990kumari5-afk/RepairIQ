@@ -268,3 +268,11 @@ All Council verdicts:
 **Verification actually run:** units 12+28+8 PASS; Playwright mobile-emulation 18+18+17+17 PASS (4 projects) + Desktop re-run 17 pass/1 skip; world3d spec 11 pass/9 skip; guide steps 4/6/7 screenshots + Finish→device verified; axe v5 0 viol (5 states) + content 0 viol (16 states); Lighthouse 13.9.1 desktop perf 60/67 a11y/BP/SEO 100 (LCP 0.4–0.7s, CLS 0), mobile perf 66 a11y 100 (LCP 1.7s, CLS 0) — ≥90 perf unmet. 3 independent subagent reviews (creative/a11y/code) → findings fixed/re-verified.
 
 **Council final:** PASS WITH CONDITIONS **7.4/10** — `docs/frontend-redesign/council-verdict-final-2026-12-29.md`; closure matrix `closure-matrix-2026-12-29.md`. Open (EV): physical GPU/Android/iOS/SR/zoom/High Contrast NOT RUN; guides `PENDING_VERIFICATION`; home-3D re-enable needs camera/material rework. Phase 07 NOT started, no deployment.
+
+## Studio review branch — 2026-12-29
+
+- Based on ebaa6689. Retains the original catalogue, guide sources and statuses, diagnostic decisions, route IDs and safety disclosures. No release, deployment or Phase 07.
+- Updated the hero, local illustrative imagery, theme colours, category access and quick search. The anatomy section renders on demand and supports manual chapters, reduced motion and a no-WebGL fallback. The earlier fixed world remains disabled. Serve all of dist.
+- Build passed with 166,973 bytes in the entry and 1,232,595 bytes across dist. The three Node unit suites passed 12, 28 and 8 checks. Playwright passed 101 tests and skipped 11 per existing project conditions across the four Chromium profiles. The Linux runner used a temporary configuration to select headless Chromium and a Python static server because http-server could not enumerate interfaces in this environment.
+- Checked widths from 320 through 1920, both themes, quick search, the 3D section and one guide step. No axe violations surfaced in the sampled states. One local Lighthouse run per profile measured 91 mobile and 100 desktop performance. These are lab samples only.
+- Human review of repair content, physical GPUs, mobile hardware, real assistive technology, zoom and forced colours remain open. The generated product artwork is illustrative, not a source of repair instructions.

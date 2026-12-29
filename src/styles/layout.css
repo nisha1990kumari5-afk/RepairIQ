@@ -381,3 +381,25 @@
 @media (min-width: 768px) {
   .footer-top { grid-template-columns: 1.5fr 1fr; }
 }
+
+/* Studio type rhythm and wayfinding */
+h1,h2,.footer-name {font-weight:700}
+h3 {font-weight:650}
+.site-header {background:var(--color-bg)}
+.brand {gap:.35rem}
+.brand-mark {color:var(--color-primary);background:none;width:32px;height:32px;padding:0;border-radius:0}
+.brand-name {letter-spacing:-.065em;font-size:1.66rem}
+.site-header .nav-link {font:600 .93rem var(--font-sans);letter-spacing:-.02em;text-transform:none;color:var(--color-text)}
+.site-header .nav-link:hover {color:var(--color-primary)}
+.site-header .nav-link:before {display:none}
+.site-header .icon-btn {border:0;background:transparent;color:var(--color-text)}
+.section-head h2,.footer-name {letter-spacing:-.06em}
+.footer-name {font-size:clamp(3rem,7vw,6.2rem);line-height:1.12}
+#browse { padding-top:clamp(3rem,6vw,6rem) }
+@media(max-width:980px) {
+ .header-inner {gap:.5rem}
+ .site-header .nav-link {font-size:.82rem}
+ .site-header .nav-list {gap:.9rem}
+ .brand-name {font-size:1.38rem}
+ .brand-mark {width:28px}
+}

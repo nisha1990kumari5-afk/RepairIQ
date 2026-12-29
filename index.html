@@ -4,12 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Search a catalogue of phones, laptops and headphones, see which problems have repair guides, and follow safety-first steps. No account needed, nothing uploaded." />
-  <meta name="theme-color" content="#171A17" />
+  <meta name="theme-color" content="#10131c" />
   <title>RepairIQ — Device repair help in 3 steps</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239A3412'/%3E%3Cpath d='M10 23 L16 8 L22 23 M12.4 18.2 H19.6' stroke='%23F4F0E8' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23163fff' d='M1 3H29L39 13 30 24H26L39 37H26L14 24 7 37H0L10 16H26L29 12H7Z'/%3E%3C/svg%3E"
+    />
   <script>(function(){var t=null;try{t=localStorage.getItem('repairiq-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add('js')})()</script>
   <script type="module" src="/src/main.js"></script>
-  <script type="module" src="/src/lib/exploded-view-trigger.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -17,9 +19,8 @@
   <header class="site-header" id="site-header">
     <div class="header-inner container">
       <a class="brand" href="#/" aria-label="RepairIQ — home">
-        <svg class="brand-mark" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.9L4 17v3h3l4.8-4.8a4.5 4.5 0 0 0 5.9-6l-2.6 2.6-2.1-2.1 2.7-2.4z" />
-          <path d="M17.5 3.5v3M19 5h-3" opacity=".55" />
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" fill="currentColor">
+          <path d="M1 3H29L39 13 30 24H26L14 24 7 37H0L10 16H26L29 12H7Z" />
         </svg>
         <span class="brand-name">RepairIQ</span>
       </a>
@@ -35,6 +36,10 @@
       </nav>
 
       <div class="header-actions">
+        <button id="quick-open" type="button" aria-label="Quick search" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+          <kbd>Ctrl K</kbd>
+        </button>
         <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Dark theme" aria-pressed="false">
           <span class="theme-orb" aria-hidden="true">
             <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
@@ -60,22 +65,11 @@
     <div id="home-view">
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-atmosphere" aria-hidden="true">
-        <div class="atmo-grid"></div>
-      </div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="micro-label hero-index hero-enter" style="--i:0">RepairIQ · Device recovery, guided</p>
-          <h1 id="hero-title" tabindex="-1" class="hero-title">
-            <span class="word"><span>Repair</span></span>
-            <span class="word"><span>help,</span></span>
-            <span class="word accent-word"><span>step</span></span>
-            <span class="word accent-word"><span>by</span></span>
-            <span class="word accent-word"><span>step.</span></span>
-          </h1>
-          <p class="hero-sub hero-enter" style="--i:3">Search the catalogue, pick your device and problem, and open guided steps when available — safety warnings are always shown up front.</p>
-
-          <form class="hero-search hero-enter" role="search" id="hero-search" aria-label="Device search" style="--i:4">
+          <h1 id="hero-title" tabindex="-1" class="hero-title">What needs <br>fixing<span>?</span></h1>
+          <p class="hero-sub">Find your device or describe the problem. We’ll help you choose the next check.</p>
+          <form class="hero-search" role="search" id="hero-search" aria-label="Device search" style="--i:4">
             <label class="sr-only" for="search-input">Search devices or problems</label>
             <div class="search-field">
               <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
@@ -110,37 +104,29 @@
             </div>
             <ul class="suggestions" id="search-suggestions" role="listbox" aria-label="Search suggestions" hidden></ul>
           </form>
-          <p class="search-hint hero-enter" id="search-hint" style="--i:5">Attempt repairs at your own risk. Consult a professional if unsure.</p>
-
-          <div class="hero-actions hero-enter" style="--i:5">
-            <a class="btn btn-primary btn-base btn-magnetic" href="#browse">Browse devices</a>
-            <a class="btn btn-secondary btn-base" href="#how-it-works">How it works</a>
-          </div>
-
-          <ul class="trust-row hero-enter" aria-label="What RepairIQ does not need" style="--i:6">
-            <li>No account needed</li>
-            <li>Works offline after load</li>
-            <li>Nothing uploaded</li>
-          </ul>
+          <div class="examples">Try <button type="button">iPhone 13</button><button type="button">Charging port</button><button type="button">Battery</button></div>
+          <p class="search-hint" id="search-hint">Attempt repairs at your own risk. Consult a professional if unsure.</p>
         </div>
-
-        <!-- Device stage: CSS-3D layer study, scroll-opened; zero WebGL/runtime cost. -->
-        <div class="hero-stage" aria-hidden="true">
-          <div class="stage-meta"><span>FIG. 01</span><span>Simplified 4-layer study</span></div>
-          <div class="stage-scene">
-            <div class="device">
-              <div class="dev-layer dev-board"></div>
-              <div class="dev-layer dev-battery"></div>
-              <div class="dev-layer dev-frame"></div>
-              <div class="dev-layer dev-screen"></div>
-            </div>
+        <div class="hero-stage">
+          <div class="device">
+            <picture>
+              <source media="(max-width: 600px)" srcset="/assets/small.webp">
+              <img src="/assets/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Phone with its display, camera board, battery and frame separated">
+            </picture>
+            <div class="pins" role="group" aria-label="Explore the phone layers">
+<button data-part="0" aria-label="Explore the display"><span>Display</span></button>
+<button data-part="1" aria-label="Explore the camera"><span>Camera</span></button>
+<button data-part="2" aria-label="Explore the battery"><span>Battery</span></button>
+<button data-part="3" aria-label="Explore the port"><span>Port</span></button></div>
           </div>
-          <div class="diag-chip chip-a"><span class="chip-dot"></span>Battery · layer 03</div>
-          <div class="diag-chip chip-b"><span class="chip-dot"></span>Display · layer 01</div>
-          <div class="diag-chip chip-c"><span class="chip-dot"></span>Port · layer 04</div>
+          <a class="tour" href="#exploded">Explore in 3D ↓</a>
         </div>
       </div>
-      <div class="hero-scroll-cue" aria-hidden="true"><span>scroll</span></div>
+      <div class="container shortcuts" role="group" aria-label="Browse by device type">
+        <button type="button" data-browse="phones"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3" /><path d="M10 19h4" /></svg>Phones<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6" /></svg></button>
+        <button type="button" data-browse="laptops"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M1 20h22" /></svg>Laptops<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6" /></svg></button>
+        <button type="button" data-browse="headphones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-5a9 9 0 0118 0v5" /><rect x="2" y="12" width="5" height="9" rx="2" /><rect x="17" y="12" width="5" height="9" rx="2" /></svg>Headphones<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6" /></svg></button>
+      </div>
     </section>
 
     <!-- ============ BROWSE ============ -->
@@ -187,39 +173,32 @@
     </section>
 
     <!-- ============ EXPLODED VIEW (WebGL, scroll-scrubbed) ============ -->
-    <section class="section" id="exploded" aria-labelledby="exploded-title">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="micro-label">02 · Inside a phone</p>
-          <h2 id="exploded-title">Take it apart, layer by layer</h2>
-          <p class="section-sub">Keep scrolling and the phone opens into its layers. Scroll back and it reassembles. This is a simplified orientation view, not a factory teardown guide.</p>
-        </header>
-        <div class="exploded-grid">
-          <div class="explode-stage" aria-hidden="true">
-            <!-- WebGL exploded device view (lazy-loaded per device). -->
-            <div id="ev-container" class="ev-canvas" aria-hidden="true"></div>
-            <!-- Static CSS-3D exploded stage fallback (WebGL scenes removed for byte budget). -->
-            <div class="explode-fallback">
-              <div class="explode-scene">
-                <div class="explode-layer layer-glass"></div>
-                <div class="explode-layer layer-board"></div>
-                <div class="explode-layer layer-battery"></div>
-                <div class="explode-layer layer-frame"></div>
+    <section id="exploded" aria-label="Interactive phone anatomy">
+          <div class="stage">
+            <div class="macro"></div>
+            <div class="container stageinner">
+              <div class="story">
+                <div class="eyebrow">02 · Interactive anatomy</div>
+                <h2 id="exploded-title">Inside a phone</h2>
+                <div class="chapters" role="group" aria-label="Explore by part"></div><div aria-live="polite">
+                  <h3 id="part">Outer glass and display</h3>
+                  <p id="desc">The outer glass sits above the display. This is a simplified orientation view, not a teardown guide.</p>
+                </div>
+                <div class="controls">
+                  <button aria-label="Previous component">←</button
+                  ><span id="count"></span
+                  ><button aria-label="Next component">→</button
+                  ><a href="#how-it-works">Skip story ↓</a>
+                </div>
+                <div class="track"><div id="fill"></div></div>
+                <small id="hint"
+                  >Scroll or use the arrows · Illustrative model</small
+                >
               </div>
+              <div id="scene"></div>
             </div>
           </div>
-          <div>
-            <ol class="explode-labels">
-              <li class="explode-label" data-reveal><span class="num">01</span><div><h3>Outer glass and display</h3><p>The outer glass sits above the display. This is a simplified orientation view, not a teardown guide.</p></div></li>
-              <li class="explode-label" data-reveal><span class="num">02</span><div><h3>Logic board and camera</h3><p>Processor, memory and camera assembly sit deeper in. Connector work needs patience and the right tool.</p></div></li>
-              <li class="explode-label" data-reveal><span class="num">03</span><div><h3>Battery</h3><p>A swollen battery is a stop sign, not a step. Do not open a device with a swollen battery.</p></div></li>
-              <li class="explode-label" data-reveal><span class="num">04</span><div><h3>Frame and charging port</h3><p>The frame surrounds the charging port. Check cables and connections before assuming a hardware fault.</p></div></li>
-            </ol>
-            <p class="explode-hint" style="margin-top:1rem">Scroll to separate · scroll back to reassemble</p>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
     <!-- ============ HOW IT WORKS ============ -->
     <section class="section section-alt lit-surface" id="how-it-works" aria-labelledby="how-title">
@@ -346,6 +325,14 @@
     </section>
   </main>
 
+  <dialog id="finder" aria-label="Quick search">
+    <div class="finder-head">
+      <input type="search" id="lookup" autofocus aria-label="Device or problem" maxlength="80" autocomplete="off" placeholder="Search devices or problems">
+      <button type="button" id="dismiss" aria-label="Close search">×</button>
+    </div>
+    <div id="found"></div>
+    <div id="found-count" role="status"></div>
+  </dialog>
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">

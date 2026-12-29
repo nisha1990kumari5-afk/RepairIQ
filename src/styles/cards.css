@@ -119,8 +119,10 @@
 
 .card-photo {
   width: 100%;
-  height: clamp(120px, 25vh, 200px);
-  object-fit: cover;
+  aspect-ratio: 1.5;
+  background-image: url(/assets/catalogue.webp);
+  background-size: 302% 302%;
+  background-repeat: no-repeat;
   border-radius: var(--radius-card) var(--radius-card) 0 0;
   margin-bottom: var(--space-3);
   display: block;
@@ -152,7 +154,7 @@
 .card-name {
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 1.25rem + 0.5vw, 1.7rem);
-  font-weight: 400;
+  font-weight: 650;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
@@ -271,3 +273,12 @@
 .safety-card h3 { color: var(--color-success-ink); }
 
 /* Dialog styles removed in Phase 06 with the unreachable dialog code. */
+
+.device-card.has-photo .card-photo {
+  width: calc(100% + 2 * var(--card-padding));
+  margin-inline: calc(-1 * var(--card-padding));
+  margin-bottom: .75rem;
+}
+.device-card .card-name {letter-spacing:-.045em}
+.device-card .card-meta {font-size:.9rem}
+.device-card:hover {box-shadow:0 16px 42px #10296017}
