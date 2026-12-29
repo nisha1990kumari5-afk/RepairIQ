@@ -50,35 +50,8 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ---- Press feedback: ripple host + layer ---- */
-
-.btn,
-.tab,
-.icon-btn,
-.search-submit,
-.search-clear,
-.suggestion,
-.diag-opt {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.ripple {
-  position: absolute;
-  z-index: -1;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  pointer-events: none;
-  background: currentColor;
-  opacity: 0.26;
-  transform: translate(-50%, -50%) scale(0);
-  animation: ripple 0.55s var(--ease-out-quart) forwards;
-}
-
-@keyframes ripple {
-  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+.tab:active, .icon-btn:active, .search-clear:active, .diag-opt:active {
+  background-color: var(--color-surface-3);
 }
 
 /* ---- Magnetic primary CTAs (desktop fine pointer only) ---- */
@@ -137,54 +110,14 @@
 .tab { z-index: 1; }
 .tab[aria-selected="true"]::after { display: none; }
 
-/* ---- Nav indicator ---- */
-
-@media (min-width: 768px) {
-  .site-nav { position: relative; }
+/* Native hover and keyboard feedback follows each link without measuring it. */
+.site-header .nav-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-underline-offset: .45em;
+  text-decoration-thickness: 2px;
 }
-
-.nav-indicator {
-  position: absolute;
-  left: 0;
-  bottom: 6px;
-  width: 100px;
-  height: 2px;
-  background: var(--color-primary);
-  opacity: 0;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--dur) var(--ease-out-expo), opacity var(--dur) var(--ease);
-  pointer-events: none;
-}
-
-.nav-link { position: relative; z-index: 1; }
-.nav-link:hover { background: transparent; }
-
-.nav-link:hover ~ .nav-indicator,
-.nav-indicator.is-on { opacity: 1; }
-
-/* ---- Theme toggle: quiet cross-fade ---- */
-
-.theme-orb {
-  position: relative;
-  width: 20px;
-  height: 20px;
-  display: inline-block;
-}
-
-.theme-orb svg {
-  position: absolute;
-  inset: 0;
-  transition: transform var(--dur-slow) var(--ease-out-expo), opacity var(--dur) var(--ease);
-}
-
-[data-theme="dark"] .theme-orb .icon-sun { transform: rotate(45deg) scale(0.5); opacity: 0; }
-[data-theme="dark"] .theme-orb .icon-moon { transform: rotate(0) scale(1); opacity: 1; }
-[data-theme="light"] .theme-orb .icon-sun { transform: rotate(0) scale(1); opacity: 1; }
-[data-theme="light"] .theme-orb .icon-moon { transform: rotate(-45deg) scale(0.5); opacity: 0; }
-
-.theme-toggle .icon-moon,
-.theme-toggle .icon-sun { display: block; }
+.theme-orb { display: grid; place-items: center; }
 
 /* ---- Route transitions: short cross-fade + rise ---- */
 
@@ -200,7 +133,6 @@
 /* ---- Drawer: opaque surface on phones ---- */
 @media (max-width: 767px) {
   .site-nav.is-open { background: var(--color-surface); }
-  .nav-indicator { display: none; }
 }
 
 /* ---- Reduced motion: motion.css zeroes durations; keep state clarity ---- */
@@ -213,7 +145,6 @@
     opacity: 1 !important;
     transform: none !important;
   }
-  .ripple { display: none; }
   .route-enter, .suggestions { animation: none !important; }
   .btn-magnetic, .guide-nav .btn-primary, .device-card:hover { transform: none !important; }
 }

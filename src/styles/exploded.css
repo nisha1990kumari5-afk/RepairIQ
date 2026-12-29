@@ -113,19 +113,18 @@
   width: 40px;
   height: 2px;
 }
+/* A perpendicular end tick marks the exact part projection. */
 .callout:after {
-  border-radius: 50%;
-  width: 10px;
-  height: 10px;
-  right: calc(100% + 35px);
-  top: calc(50% - 4px);
-  box-shadow: 0 0 0 4px var(--callout-ring);
+  width: 2px;
+  height: 12px;
+  right: calc(100% + 39px);
+  top: calc(50% - 5px);
 }
 .callout.left:before {
   left: 100%;
 }
 .callout.left:after {
-  left: calc(100% + 35px);
+  left: calc(100% + 39px);
 }
 .chapters {
   display: flex;

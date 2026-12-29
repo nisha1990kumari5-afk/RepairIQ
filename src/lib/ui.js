@@ -98,23 +98,6 @@ function initMenu() {
   const nav = el.siteNav;
   if (!toggle || !nav) return;
 
-  // Animated nav indicator: tracks the hovered/active link underline.
-  const indicator = nav.querySelector('.nav-indicator');
-  const links = Array.from(nav.querySelectorAll('.nav-link'));
-  const moveIndicator = (link) => {
-    if (!indicator || !link) { if (indicator) indicator.classList.remove('is-on'); return; }
-    placeBar(indicator, link.offsetLeft + 12, link.offsetWidth - 24);
-    indicator.classList.add('is-on');
-  };
-  links.forEach((link) => {
-    link.addEventListener('pointerenter', () => moveIndicator(link));
-    link.addEventListener('focus', () => moveIndicator(link));
-  });
-  nav.addEventListener('pointerleave', () => {
-    const current = links.find((l) => l === document.activeElement);
-    if (current) moveIndicator(current); else if (indicator) indicator.classList.remove('is-on');
-  });
-
   const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
 
   const setOpen = (open, moveFocus) => {

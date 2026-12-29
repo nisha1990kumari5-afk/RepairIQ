@@ -124,7 +124,7 @@ docs/phase-02/ ... docs/phase-06/  Phase reports, logs, screenshots, local relea
 
 Run `npm run build` and serve the entire `dist/` directory. The HTML references
 four local WebP files and two JavaScript modules for the optional 3D section.
-The review build measured 165,769 bytes for the entry and 1,231,391 bytes in total.
+The review build measured 162,932 bytes for the entry and 1,228,554 bytes in total.
 The build checks the entry and each asset against a 5,000,000-byte limit and the
 whole output against 15,000,000 bytes. Keep the directory structure intact.
 

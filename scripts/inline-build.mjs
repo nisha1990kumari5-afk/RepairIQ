@@ -227,7 +227,9 @@ const inlineCss = async (names, deferred) => {
       await fail('inline-build: FAIL');
     }
   }
-  css = minifyCss(css).trim().replaceAll('url(/assets/', 'url(./assets/');
+  // Retain the leading CSS audit record separately from ordinary source comments.
+  const audit = css.match(/^\/\* Hallmark[^\n]*?\*\//u)?.[0] || '';
+  css = audit + minifyCss(css).trim().replaceAll('url(/assets/', 'url(./assets/');
   if (!css) return '';
   const attr = deferred ? ' media="print" onload="this.media=\'all\'"' : '';
   return `<style${attr}>${escapeCloseTag(css, 'style')}</style>`;

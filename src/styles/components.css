@@ -27,7 +27,6 @@
 
 .btn:hover {
   border-color: var(--color-primary);
-  transform: translateY(-1px);
 }
 
 .btn:active {
@@ -293,10 +292,9 @@
 .search-submit:hover {
   background: var(--color-btn-primary-hover);
   box-shadow: var(--shadow-button-hover);
-  transform: translateY(-1px);
 }
 
-.search-submit:hover svg { transform: translateX(3px); }
+.search-submit:focus-visible { outline-offset: 3px; }
 
 .search-submit.search-submit:active {
   background: var(--color-btn-primary-active);

@@ -302,7 +302,7 @@ export function buildIllustration(step, deviceId) {
   if (!illus || !DRAW[illus.kind]) {
     const box = document.createElement('div');
     box.className = 'illus-fallback';
-    box.textContent = 'Diagram unavailable for this step — follow the written instruction above.';
+    box.textContent = 'Diagram unavailable for this step. Follow the written instruction above.';
     fig.append(box);
     if (illus && illus.caption) {
       const cap = document.createElement('figcaption');

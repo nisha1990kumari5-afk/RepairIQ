@@ -59,19 +59,10 @@
     border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .device-card:hover { transform: translateY(-4px); }
-}
-
 .device-card:hover {
   background: var(--color-surface);
   border-color: var(--color-primary);
   box-shadow: var(--shadow-card-hover);
-}
-
-.card-photo { transition: transform var(--duration-slow) var(--ease-out-quart); }
-@media (hover: hover) and (pointer: fine) {
-  .device-card:hover .card-photo { transform: scale(1.03); }
 }
 
 .device-card.device-card:active {

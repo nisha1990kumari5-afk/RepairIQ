@@ -282,3 +282,9 @@ All Council verdicts:
 - Kept the review branch separate from main. Replaced duplicate feature and privacy cards with four catalogue-backed issue links and a concise local privacy disclosure. Improved focus, progress animations, contrast during reveals, shared colours and spacing. Kept guide, safety and diagnostic content unchanged.
 - Impeccable source findings 4 to 0. Unslop scanned 47 files, 29 to 11 minor findings. Hallmark on built HTML with rendering went from 82 to 5 failures. Remaining flags concern a missing tool stamp, text density, the decorative nav indicator and two inactive theme icons. There are also 42 style prompts and 17 warnings. No blanket compliance claim.
 - Production entry 165,769 bytes and 1,231,391 bytes total. 48 Node checks passed. Chromium Playwright passed 105 and skipped 11 conditional cases on the four configured profiles using the same local test launcher as above. Sampled axe scans returned no violations. No physical-device, assistive technology or new Lighthouse claims.
+
+## Studio review follow-up, 2026-12-29
+
+- Simplified hover and press states, navigation, theme visibility, type sizes and guide borders. Shortened the home instructions while retaining the safety messages. The inliner retains the leading CSS audit note.
+- Hallmark on rendered dist/index.html returned 0 failures, 24 reflex prompts and 12 warnings with zero waivers. Unslop scanned 47 files with no skips or findings. Impeccable source findings remained at zero.
+- Build passed at 162,932 bytes for the entry and 1,228,554 total. All 48 unit checks passed. Playwright passed 109 and skipped 11 conditional cases with the same temporary Chromium runner. The new regression covers theme icons and keyboard navigation. Sampled axe checks passed in the build and portable preview. Hardware and assistive technology checks remain open.

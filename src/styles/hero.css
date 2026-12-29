@@ -49,7 +49,7 @@
 }
 .hero .search-hint {
   color: var(--color-text-muted);
-  font: 400 0.8rem/1.5 var(--font-sans);
+  font: 400 var(--text-xs)/1.5 var(--font-sans);
   letter-spacing: 0;
   margin-top: 0.2rem;
 }
@@ -60,7 +60,7 @@
   display: flex;
   align-items: center;
   gap: clamp(0.4rem, 1.1vw, var(--space-4));
-  font-size: 0.86rem;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
   flex-wrap: wrap;
 }
@@ -144,7 +144,7 @@
   bottom: 105%;
   background: var(--tooltip-bg);
   color: var(--stage-fg);
-  font: 700 13px var(--font-sans);
+  font: 700 var(--text-sm) var(--font-sans);
   border-radius: 18px;
   padding: 6px 13px;
   pointer-events: none;
@@ -154,7 +154,6 @@
   opacity: 1;
 }
 .pins button:is(:focus-visible, :hover):before {
-  transform: scale(1.2);
   background: var(--color-primary);
   color: var(--color-bg);
 }
@@ -180,7 +179,7 @@
   justify-content: center;
   gap: 9px;
   font-weight: 720;
-  font-size: 14px;
+  font-size: var(--text-sm);
   min-height: 44px;
   width: fit-content;
   margin: 0 auto;
@@ -231,7 +230,8 @@
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .shortcuts button:hover {
-    transform: translateY(-4px);
+    text-decoration: underline;
+    text-underline-offset: .25em;
   }
 }
 #quick-open {
@@ -245,7 +245,7 @@
   border-radius: 3rem;
 }
 #quick-open kbd {
-  font: 600 0.78rem var(--font-sans);
+  font: 600 var(--text-xs) var(--font-sans);
 }
 #finder {
   width: min(94vw, 580px);
@@ -280,14 +280,14 @@ html:has(#finder[open]) {
   border: none;
   background: transparent;
   min-width: 0;
-  font-size: 1.05rem;
+  font-size: var(--text-body);
   flex: 1;
   padding: var(--space-2);
 }
 #dismiss {
   width: 44px;
   border-radius: 50%;
-  font-size: 1.4rem;
+  font-size: var(--text-h3);
   background: var(--color-surface-2);
 }
 #found {
@@ -315,7 +315,7 @@ html:has(#finder[open]) {
   border-top: 1px solid var(--color-border-strong);
   padding: 0.8rem var(--space-5);
   color: var(--color-text-muted);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 @media (max-width: 980px) {
   #quick-open kbd,
@@ -427,7 +427,7 @@ html:has(#finder[open]) {
     justify-self: center;
   }
   .hero .search-hint {
-    font-size: 0.77rem;
+    font-size: var(--text-xs);
   }
 }
 @media (max-width: 370px) {

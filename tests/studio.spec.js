@@ -85,3 +85,19 @@ test('repair topics open the original issue pages', async ({ page }) => {
     await page.goBack();
   }
 });
+
+test('theme shows one icon and desktop navigation has a keyboard underline', async ({ page }) => {
+  await page.goto('/');
+  const toggle = page.locator('#theme-toggle');
+  for (const theme of ['light', 'dark']) {
+    if (await page.locator('html').getAttribute('data-theme') !== theme) await toggle.click();
+    await expect(toggle.locator('svg:visible')).toHaveCount(1);
+    await expect(toggle.locator(theme === 'dark' ? '.icon-moon' : '.icon-sun')).toBeVisible();
+  }
+  if (page.viewportSize().width >= 768) {
+    await page.keyboard.press('Tab');
+    const link = page.locator('#site-nav a').first();
+    await link.focus();
+    await expect(link).toHaveCSS('text-decoration-line', 'underline');
+  }
+});
