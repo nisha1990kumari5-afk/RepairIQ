@@ -288,3 +288,9 @@ All Council verdicts:
 - Simplified hover and press states, navigation, theme visibility, type sizes and guide borders. Shortened the home instructions while retaining the safety messages. The inliner retains the leading CSS audit note.
 - Hallmark on rendered dist/index.html returned 0 failures, 24 reflex prompts and 12 warnings with zero waivers. Unslop scanned 47 files with no skips or findings. Impeccable source findings remained at zero.
 - Build passed at 162,932 bytes for the entry and 1,228,554 total. All 48 unit checks passed. Playwright passed 109 and skipped 11 conditional cases with the same temporary Chromium runner. The new regression covers theme icons and keyboard navigation. Sampled axe checks passed in the build and portable preview. Hardware and assistive technology checks remain open.
+
+## Interactive phone explorer, 2026-12-29
+
+- Kept all four layers in the Three.js scene throughout the story. Added manual spacing, assembly and rotation, plus a layered interactive SVG for reduced motion and WebGL fallback. Choosing a chapter reopens tightly stacked layers.
+- Production build passed at 166,229 bytes entry and 1,231,851 total. All 48 unit checks passed. Chromium Playwright passed 113 with 11 conditional skips. Standalone assembly, separation and keyboard rotation passed in five profiles including WebGL disabled and reduced motion. Sampled axe checks returned no violations. Physical GPU and phone checks remain unverified.
+- Hallmark rendered audit returned zero failures, 25 reflex prompts and 12 warnings. Unslop returned no findings. Impeccable flagged one advisory about primitive shapes in the interactive SVG. Retained the diagram because each layer moves independently.

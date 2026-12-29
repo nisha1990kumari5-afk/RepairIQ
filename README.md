@@ -32,7 +32,8 @@ The Studio review branch includes the following features.
 - Hero with search combobox (keyboard-navigable suggestions, aliases, cross-category
   results with an All categories tab during multi-category searches)
 - Four focusable diagram markers that jump to chapters in a scroll-driven Three.js
-  model. The controls and text remain available with reduced motion or blocked WebGL.
+  model. Drag to rotate, adjust layer spacing or use Assemble and Explode.
+  Reduced motion and blocked WebGL use an interactive four-layer SVG diagram.
   The generated product illustrations and generic 3D phone are for orientation only.
 - Ctrl+K or Command+K opens quick search from any page. Escape returns to the current page.
 - Category tabs (Phones / Laptops / Headphones), device grid (9 devices / 33 listed
@@ -124,7 +125,7 @@ docs/phase-02/ ... docs/phase-06/  Phase reports, logs, screenshots, local relea
 
 Run `npm run build` and serve the entire `dist/` directory. The HTML references
 four local WebP files and two JavaScript modules for the optional 3D section.
-The review build measured 162,932 bytes for the entry and 1,228,554 bytes in total.
+The review build measured 166,229 bytes for the entry and 1,231,851 bytes in total.
 The build checks the entry and each asset against a 5,000,000-byte limit and the
 whole output against 15,000,000 bytes. Keep the directory structure intact.
 
@@ -140,7 +141,7 @@ Phase 07 deployment uses `docs/phase-06/deployment-runbook.md` (current Embarko 
   14.69:1 light text, 7.31:1 light marker); this is not an automated axe pass.
 - Keyboard: combobox suggestions/clear, tabs (roving tabindex; hidden All tab skipped),
   skip link, guide next/previous/finish, device-card Enter/Space navigation
-- Reduced motion: static content, no scene animation, reveals visible; forced-colors:
+- Reduced motion: manual diagram controls, no scene animation, reveals visible; forced-colors:
   ButtonText borders on cards, device rows, guide status, buttons, search controls
 - Lighthouse (Phase 06, Lighthouse 13.9.1; not re-run after the content changes):
   accessibility/best-practices/SEO 100 on tested routes; performance **mobile 64–70,

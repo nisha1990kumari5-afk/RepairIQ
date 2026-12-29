@@ -180,6 +180,11 @@
                   <h3 id="part">Outer glass and display</h3>
                   <p id="desc">The outer glass sits above the display. This is a simplified orientation view, not a teardown guide.</p>
                 </div>
+                <div class="spread-tools">
+                  <button type="button" id="assemble">Assemble</button>
+                  <label for="spread">Layer spacing</label>
+                  <input type="range" id="spread" min="0" max="100" value="85" />
+                </div>
                 <div class="controls">
                   <button aria-label="Previous component"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4l7-7M4 12l7 7" /></svg></button
                   ><span id="count"></span
@@ -188,10 +193,39 @@
                 </div>
                 <div class="track"><div id="fill"></div></div>
                 <small id="hint"
-                  >Scroll or use the arrows · Illustrative model</small
+                  >Drag to rotate or use the arrow keys</small
                 >
               </div>
-              <div id="scene"></div>
+              <div id="scene" tabindex="0" role="group" aria-label="Interactive phone model. Drag or use left and right arrows to rotate. Home resets rotation.">
+                <svg id="diagram" viewBox="-250 -250 500 500" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="steel"><stop stop-color="#63708a" /><stop offset=".4" stop-color="#ebf2fe" /><stop offset="1" stop-color="#858fa0" /></linearGradient>
+                    <linearGradient id="oled" x2="1" y2="1"><stop stop-color="#030c31" /><stop offset=".45" stop-color="#1b5fff" /><stop offset=".53" stop-color="#53ddff" /><stop offset=".7" stop-color="#102cbd" /><stop offset="1" stop-color="#020923" /></linearGradient>
+                  </defs>
+                  <g data-layer="3">
+                    <rect x="-84" y="-165" width="168" height="330" rx="22" fill="url(#steel)" stroke="#e0edff" stroke-width="5" />
+                    <rect x="-77" y="-158" width="154" height="316" rx="18" fill="#181f29" />
+                    <circle r="53" fill="none" stroke="#bd7347" stroke-width="8" />
+                    <path d="M-14 161h28" stroke="#050606" stroke-width="7" />
+                  </g>
+                  <g data-layer="2">
+                    <rect x="-68" y="-56" width="108" height="199" rx="11" fill="#272d39" stroke="#b8c4da" stroke-width="4" />
+                    <path d="M-30 12h32m-16-16v32" stroke="#f3f5fa" stroke-width="9" />
+                    <path d="M-51 87h64m-64 9h53m-53 9h58" stroke="#939baa" stroke-width="3" />
+                  </g>
+                  <g data-layer="1">
+                    <path d="M-72-147H74V140H46V-61H-72Z" fill="#185452" stroke="#d4a061" stroke-width="3" />
+                    <path d="M61-129V132" stroke="#d9b977" stroke-width="17" stroke-dasharray="15 9" />
+                    <rect x="1" y="-127" width="38" height="47" fill="#10131c" stroke="#97a6bc" stroke-width="3" />
+                    <g fill="#070c21" stroke="url(#steel)" stroke-width="6"><circle cx="-48" cy="-122" r="19" /><circle cx="-18" cy="-85" r="19" /></g>
+                    <g fill="#508bfa"><circle cx="-44" cy="-127" r="6" /><circle cx="-14" cy="-90" r="6" /></g>
+                  </g>
+                  <g data-layer="0">
+                    <rect x="-82" y="-162" width="164" height="324" rx="22" fill="url(#oled)" stroke="#a5bed9" stroke-width="5" />
+                    <rect x="-20" y="-152" width="40" height="10" rx="5" fill="#07090c" />
+                  </g>
+                </svg>
+              </div>
             </div>
           </div>
         </section>

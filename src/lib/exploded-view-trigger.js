@@ -29,7 +29,56 @@ export function initStory() {
     zone = $('#exploded'),
     macro = $('.macro'),
     flat = matchMedia('(prefers-reduced-motion:reduce),(max-height:650px),(max-width:355px)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const spread = $('#spread'),
+    toggle = $('#assemble'),
+    diagram = $('#diagram');
+  const planes = all('#diagram [data-layer]');
+  let manual = false,
+    drawGL = null,
+    frame = 0;
+  const angle = () => 1.19 + yaw + 0.29 * progress;
+  const spacing = () => 0.42 + Number(spread.value) * 0.022;
+  function drawDiagram() {
+    const a = angle(),
+      c = Math.cos(a),
+      s = Math.sin(a);
+    const pitch = 0.31 + 0.39 * (1 - spread.value / 100);
+    for (const plane of planes) {
+      const i = Number(plane.dataset.layer);
+      const y = (i - 1.5) * spacing() * 47;
+      plane.setAttribute('transform', `matrix(${c} ${-s * pitch} ${s} ${c * pitch} 0 ${y})`);
+      plane.classList.toggle('selected', i === idx);
+    }
+  }
+  render = () => {
+    const useGL = drawGL && !reduce.matches;
+    diagram.style.display = useGL ? 'none' : 'block';
+    if (useGL) drawGL();
+    else drawDiagram();
+    toggle.textContent = Number(spread.value) < 1 ? 'Explode' : 'Assemble';
+  };
+  spread.oninput = () => {
+    cancelAnimationFrame(frame);
+    manual = true;
+    render();
+  };
+  toggle.onclick = () => {
+    cancelAnimationFrame(frame);
+    manual = true;
+    const from = Number(spread.value),
+      to = from ? 0 : 100;
+    const start = performance.now();
+    function tick(now) {
+      const t = reduce.matches ? 1 : Math.min(1, (now - start) / 480);
+      spread.value = from + (to - from) * t * t * (3 - 2 * t);
+      render();
+      if (t < 1) frame = requestAnimationFrame(tick);
+    }
+    tick(start);
+  };
   function update(v) {
+    if (!manual) spread.value = 85 + v * 15;
     progress = v;
     let i = Math.round(v * 3);
     if (i !== idx) {
@@ -66,6 +115,11 @@ export function initStory() {
   }
   const names = ['Display', 'Camera', 'Battery', 'Port'];
   function jump(index, fromHero = false) {
+    cancelAnimationFrame(frame);
+    if (Number(spread.value) < 50) {
+      spread.value = 100;
+      render();
+    }
     load();
     yaw = 0;
     const v = index / 3,
@@ -95,6 +149,35 @@ export function initStory() {
     all('.pins button')[i].onclick = () => jump(i, true);
   });
   all('.controls button').forEach((b, k) => (b.onclick = () => jump((idx + (k ? 1 : 3)) % 4)));
+  root.onkeydown = (e) => {
+    if (e.key === 'Home') {
+      e.preventDefault();
+      yaw = 0;
+      render();
+    }
+    if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+      e.preventDefault();
+      yaw += e.key === 'ArrowRight' ? 0.2 : -0.2;
+      render();
+    }
+  };
+  let last;
+  root.ondblclick = () => {
+    yaw = 0;
+    render();
+  };
+  root.onpointerdown = (e) => {
+    last = e.clientX;
+    root.setPointerCapture(e.pointerId);
+  };
+  root.onlostpointercapture = () => (last = null);
+  root.onpointermove = (e) => {
+    if (last != null) {
+      yaw += (e.clientX - last) * 0.012;
+      last = e.clientX;
+      render();
+    }
+  };
   update(0);
   sync();
   let active = false,
@@ -116,27 +199,16 @@ export function initStory() {
     tag.setAttribute('aria-hidden', 'true');
     root.append(tag);
 
-    root.tabIndex = 0;
-    root.setAttribute('role', 'group');
-    root.setAttribute('aria-label', 'Rotate the 3D phone using the left and right arrow keys');
     hint.textContent = 'Drag or use left and right keys to rotate · Illustrative model';
-    root.onkeydown = (e) => {
-      if (e.key === 'Home') {
-        e.preventDefault();
-        yaw = 0;
-        render();
-      }
-      if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
-        e.preventDefault();
-        yaw += e.key === 'ArrowRight' ? 0.2 : -0.2;
-        render();
-      }
-    };
     r.domElement.addEventListener('webglcontextlost', () => {
-      macro.style.opacity = 0.28;
+      drawGL = null;
+      r.domElement.hidden = tag.hidden = true;
+      render();
       hint.textContent = 'Graphics paused · Use component arrows';
     });
     r.domElement.addEventListener('webglcontextrestored', () => {
+      drawGL = paint;
+      r.domElement.hidden = false;
       hint.textContent = 'Drag to rotate · Illustrative model';
       render();
     });
@@ -237,7 +309,7 @@ export function initStory() {
         h = root.clientHeight;
       if (!h || !w) return;
       r.setSize(w, h);
-      let unit = Math.min(w / 10, h / 10);
+      let unit = Math.min(w / 9, h / 10.7);
       cam.right = w / 2 / unit;
       cam.left = -cam.right;
       cam.top = h / 2 / unit;
@@ -245,20 +317,16 @@ export function initStory() {
       cam.updateProjectionMatrix();
       render();
     }
-    render = () => {
+    const paint = () => {
       if (home.hidden || reduce.matches) return;
       let v = progress;
       macro.style.opacity = 0.19;
       tag.textContent = names[idx];
-      const sweep = Math.sin(v * Math.PI);
-      phone.rotation.set(-0.68 - v * 0.44, 0.22 + sweep * 0.24 + yaw, 0.64 + v * 0.46, 'YXZ');
+      // Space every part along the same local normal. No chapter discards a layer.
+      const tilt = 0.8 + (0.51 * Number(spread.value)) / 100;
+      phone.rotation.set(-tilt, 0.12 * Math.sin(v * Math.PI), angle(), 'YXZ');
       layers.forEach((g, i) => {
-        let separation = 0.55 + Math.sin(v * Math.PI) * 1.05,
-          offset = Math.max(0, Math.min(1, (v * 3 - i - 0.12) / 0.78));
-        const lift = offset * offset * (3 - 2 * offset);
-        g.position.z = (1.5 - i + v * 1.35) * separation + lift * 11;
-        g.rotation.z = lift * 0.19;
-        g.visible = offset < 1;
+        g.position.z = (1.5 - i) * spacing();
       });
       r.render(s, cam);
       const point = layers[idx].position.clone().set(
@@ -279,31 +347,14 @@ export function initStory() {
         Math.abs(point.x) > 0.96 ||
         Math.abs(yaw) > 0.5;
     };
-    let last;
-    root.ondblclick = () => {
-      yaw = 0;
-      render();
-    };
-    root.onpointerdown = (e) => {
-      last = e.clientX;
-      root.setPointerCapture(e.pointerId);
-    };
-    root.onlostpointercapture = () => (last = null);
-    root.onpointermove = (e) => {
-      if (last != null) {
-        yaw += (e.clientX - last) * 0.012;
-        last = e.clientX;
-        render();
-      }
-    };
+    drawGL = paint;
     new ResizeObserver(resize).observe(root);
     resize();
   }
 
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   async function load() {
     if (reduce.matches) {
-      $('#hint').textContent = 'Static illustration · Use the chapter buttons';
+      $('#hint').textContent = 'Drag to rotate or adjust spacing · Interactive diagram';
       return;
     }
     if (started || home.hidden) return;
@@ -316,8 +367,11 @@ export function initStory() {
       }
       init(three);
     } catch {
-      root.replaceChildren();
-      $('#hint').textContent = '3D unavailable · Use the chapter buttons';
+      root.querySelector('canvas')?.remove();
+      root.querySelector('.callout')?.remove();
+      drawGL = null;
+      render();
+      $('#hint').textContent = 'WebGL 3D unavailable · Drag the diagram or adjust spacing';
     }
   }
   let pending = false;
@@ -342,14 +396,12 @@ export function initStory() {
   }
   flat.addEventListener('change', schedule);
   reduce.addEventListener('change', () => {
-    if (reduce.matches) {
-      root.hidden = !!root.querySelector('canvas');
-      $('#hint').textContent = 'Reduced motion · Use the chapter buttons';
-    } else {
-      root.hidden = false;
-      if (root.querySelector('canvas'))
-        $('#hint').textContent = 'Drag or use left and right keys to rotate · Illustrative model';
-    }
+    const canvas = root.querySelector('canvas');
+    if (canvas) canvas.hidden = reduce.matches;
+    const tag = root.querySelector('.callout');
+    if (tag) tag.hidden = true;
+    $('#hint').textContent = 'Drag to rotate or adjust layer spacing';
+    render();
     schedule();
   });
 }

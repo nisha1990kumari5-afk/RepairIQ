@@ -56,7 +56,7 @@ test('blocked Three.js leaves the chapter controls usable', async ({ page }) => 
   await expect(page.locator('#part')).toContainText('charging port');
 });
 
-test('scrolling separates and reassembles the phone', async ({ page }) => {
+test('scrolling moves between phone chapters in both directions', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
   await page.locator('.tour').click();
@@ -100,4 +100,25 @@ test('theme shows one icon and desktop navigation has a keyboard underline', asy
     await link.focus();
     await expect(link).toHaveCSS('text-decoration-line', 'underline');
   }
+});
+
+test('reduced motion keeps all four phone parts interactive', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#/exploded');
+  const layers = page.locator('#diagram [data-layer]');
+  const spread = page.locator('#spread');
+  await expect(page.locator('#diagram')).toBeVisible();
+  await expect(layers).toHaveCount(4);
+  const positions = () => layers.evaluateAll(nodes => nodes.map(n => n.getAttribute('transform')));
+  const open = await positions();
+  await page.locator('#assemble').click();
+  await expect(spread).toHaveValue('0');
+  const shut = await positions();
+  shut.forEach((position, i) => expect(position).not.toEqual(open[i]));
+  await page.locator('.chapters button').nth(2).click();
+  await expect(spread).toHaveValue('100');
+  await spread.press('Home');
+  await expect(page.locator('#assemble')).toHaveText('Explode');
+  await page.locator('#assemble').click();
+  await expect(spread).toHaveValue('100');
 });
