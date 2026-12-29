@@ -127,7 +127,7 @@
   --duration-normal: 300ms;
   --duration-slow: 500ms;
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-back: var(--ease-out-quart);
 
   /* Component aliases for downstream implementation. */
   --display-open: 0.5;
@@ -234,4 +234,40 @@
   --color-btn-primary:var(--color-primary); --color-btn-primary-hover:var(--color-primary-hover);
   --color-btn-primary-active:var(--color-primary-active); --color-accent:var(--color-primary);
   --card-border:var(--color-border-strong);
+}
+
+/* Studio artwork and controls retain their palette across both themes. */
+:root {
+  --stage-shadow: #000;
+  --pin-shadow: #001d6c70;
+  --stage-bg: #050505;
+  --dialog-shadow: #050d2342;
+  --category-ink: #091932;
+  --chapter-bg: #0b0c10a6;
+  --dialog-backdrop: #0c1427ad;
+  --tooltip-bg: #0e1526;
+  --hover-shadow: #10296017;
+  --pin-ink: #123cf6;
+  --search-shadow: #142c6212;
+  --callout-bg: #151b25de;
+  --case-bg: #171f30;
+  --chapter-ink: #1e0a02;
+  --pin-ring: #3055ff7a;
+  --track-bg: #555;
+  --control-outline: #888;
+  --stage-hint: #c7c7cf;
+  --stage-copy: #e0e0e0;
+  --phone-bg: #e3f0ff;
+  --laptop-bg: #f0eaff;
+  --track-progress: #ff832b;
+  --callout-line: #ff9652;
+  --callout-ring: #ff965244;
+  --control-hover: #ffa369;
+  --chapter-selected: #ffab71;
+  --stage-focus: #ffb577;
+  --stage-fg: #fff;
+  --audio-bg: #fff1c5;
+  --chapter-outline: #ffffff60;
+  --callout-outline: #ffffff6b;
+  --header-shadow: rgb(0 0 0 / 55%);
 }

@@ -72,3 +72,16 @@ test('scrolling separates and reassembles the phone', async ({ page }) => {
   await scroll(0);
   await expect(page.locator('#part')).toContainText('display');
 });
+
+test('repair topics open the original issue pages', async ({ page }) => {
+  await page.goto('/');
+  const topics = page.locator('#issue-links a');
+  await expect(topics).toHaveCount(4);
+  for (const topic of await topics.all()) {
+    const target = await topic.getAttribute('href');
+    await topic.click();
+    await expect(page.locator('#problem-heading')).toBeVisible();
+    expect(page.url().endsWith(target)).toBe(true);
+    await page.goBack();
+  }
+});

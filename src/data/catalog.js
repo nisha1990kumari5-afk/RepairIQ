@@ -10,7 +10,7 @@ export { DEVICES };
 export const CATALOG_IS_PREVIEW = true;
 
 export const CATALOG_NOTICE =
-  'Catalogue preview: 9 devices and 33 listed problems. Guides are pending human verification; problems without a guide show honest unavailable states.';
+  '9 devices and 33 listed problems. Guides are pending human verification. Some issues don’t have a guide yet.';
 
 export const CATEGORY_ALIASES = {
   phones: ['phone', 'smartphone', 'mobile', 'handset'],

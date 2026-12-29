@@ -7,6 +7,18 @@ import { problemHash } from './router.js';
 
 export function initStudio() {
   const $ = (id) => document.getElementById(id);
+  // Route through the issue page so the diagnostic choice stays available.
+  for (const id of ['p-iphone13-port', 'p-pixel7-port', 'p-mba-m1-battery', 'p-airpods2-pads']) {
+    const model = DEVICES.find(d => d.problems.some(p => p.id === id));
+    const guide = getGuide(id);
+    if (!model || !guide) continue;
+    const row = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = problemHash(model, model.problems.find(p => p.id === id));
+    link.textContent = guide.title;
+    row.append(link);
+    $('issue-links').append(row);
+  }
   const dialog = $('finder');
   const input = $('lookup');
   const list = $('found');

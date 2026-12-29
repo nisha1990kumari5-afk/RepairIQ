@@ -1,7 +1,7 @@
 #exploded {
   height: 300svh;
-  background: #050505;
-  color: white;
+  background: var(--stage-bg);
+  color: var(--stage-fg);
 }
 .stage {
   position: sticky;
@@ -14,7 +14,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #000 10%, transparent 80%),
+    linear-gradient(90deg, var(--stage-shadow) 10%, transparent 80%),
     var(--macro-image, none) center / cover;
   z-index: -1;
 }
@@ -28,19 +28,8 @@
   position: relative;
   z-index: 1;
 }
-.eyebrow {
-  font-size: 13px;
-  letter-spacing: 0.13em;
-  font-weight: 800;
-  text-transform: uppercase;
-  margin-bottom: 18px;
-  color: var(--color-primary);
-}
-.story .eyebrow {
-  color: #ffac72;
-}
 .story p {
-  color: #e0e0e0;
+  color: var(--stage-copy);
   min-height: 106px;
   max-width: 36ch;
   font-size: 18px;
@@ -51,18 +40,18 @@
 }
 .controls {
   margin: 22px 0;
-  gap: 16px;
+  gap: var(--space-4);
 }
 .controls button {
-  color: white;
-  border: 1px solid #888;
+  color: var(--stage-fg);
+  border: 1px solid var(--control-outline);
   border-radius: 50%;
   height: 46px;
   width: 46px;
   font: 23px Arial;
 }
 .controls :hover {
-  color: #ffa369;
+  color: var(--control-hover);
 }
 .controls a {
   margin-left: 10px;
@@ -70,19 +59,20 @@
 }
 .track {
   height: 3px;
-  background: #555;
+  background: var(--track-bg);
   width: min(340px, 100%);
 }
 #fill {
-  background: #ff832b;
+  background: var(--track-progress);
   height: 100%;
-  width: 25%;
-  transition: width 0.25s;
+  transform-origin: left;
+  transform: scaleX(.25);
+  transition: transform 0.25s;
 }
 #hint {
   display: block;
   margin-top: 20px;
-  color: #c7c7cf;
+  color: var(--stage-hint);
 }
 #scene {
   position: absolute;
@@ -101,9 +91,9 @@
 .callout {
   pointer-events: none;
   position: absolute;
-  background: #151b25de;
-  border: 1px solid #ffffff6b;
-  color: white;
+  background: var(--callout-bg);
+  border: 1px solid var(--callout-outline);
+  color: var(--stage-fg);
   padding: 5px 13px;
   border-radius: 42px;
   font-weight: 700;
@@ -117,7 +107,7 @@
 .callout:after {
   content: '';
   position: absolute;
-  background: #ff9652;
+  background: var(--callout-line);
   right: 100%;
   top: 50%;
   width: 40px;
@@ -129,7 +119,7 @@
   height: 10px;
   right: calc(100% + 35px);
   top: calc(50% - 4px);
-  box-shadow: 0 0 0 4px #ff965244;
+  box-shadow: 0 0 0 4px var(--callout-ring);
 }
 .callout.left:before {
   left: 100%;
@@ -139,35 +129,35 @@
 }
 .chapters {
   display: flex;
-  gap: 4px;
+  gap: var(--space-1);
   flex-wrap: wrap;
   margin-top: 26px;
 }
 .chapters button {
   border-radius: 28px;
-  border: 1px solid #ffffff60;
-  color: #fff;
+  border: 1px solid var(--chapter-outline);
+  color: var(--stage-fg);
   font-size: 14px;
-  padding: 8px 15px;
+  padding: var(--space-2) 15px;
   min-height: 44px;
   font-weight: 700;
-  background: #0b0c10a6;
+  background: var(--chapter-bg);
 }
 .chapters button[aria-pressed='true'] {
-  background: #ffab71;
-  color: #1e0a02;
+  background: var(--chapter-selected);
+  color: var(--chapter-ink);
   border-color: transparent;
 }
 .chapters button:hover {
-  border-color: #ffab71;
+  border-color: var(--chapter-selected);
 }
 #exploded {
   position: relative;
-  --color-text: #fff;
-  --color-focus: #ffb577;
-  --color-primary: #ffb577;
-  --color-primary-hover: white;
-  background: #050505;
+  --color-text: var(--stage-fg);
+  --color-focus: var(--stage-focus);
+  --color-primary: var(--stage-focus);
+  --color-primary-hover: var(--stage-fg);
+  background: var(--stage-bg);
 }
 .stageinner {
   position: relative;
@@ -192,7 +182,7 @@
   flex: none;
 }
 .controls a {
-  color: #fff;
+  color: var(--stage-fg);
   font-weight: 600;
   padding: 10px 0;
 }
@@ -238,7 +228,7 @@
     flex-direction: column;
     align-items: stretch;
     justify-content: center;
-    padding-block: 16px;
+    padding-block: var(--space-4);
   }
   .story {
     width: 100%;
@@ -256,18 +246,14 @@
     max-width: none;
     line-height: 1.45;
   }
-  .story .eyebrow {
-    margin: 0 0 0.5rem;
-    font-size: 0.7rem;
-  }
   .chapters {
     margin-top: 0.85rem;
   }
   .controls {
-    margin: 8px 0 10px;
+    margin: var(--space-2) 0 10px;
   }
   #hint {
-    margin-top: 8px;
+    margin-top: var(--space-2);
     font-size: 0.74rem;
   }
   #scene {
@@ -313,7 +299,7 @@
 }
 @media (max-width: 380px) {
   .chapters button {
-    padding-inline: 8px;
+    padding-inline: var(--space-2);
     font-size: 0.78rem;
   }
   .controls {

@@ -276,3 +276,9 @@ All Council verdicts:
 - Build passed with 166,973 bytes in the entry and 1,232,595 bytes across dist. The three Node unit suites passed 12, 28 and 8 checks. Playwright passed 101 tests and skipped 11 per existing project conditions across the four Chromium profiles. The Linux runner used a temporary configuration to select headless Chromium and a Python static server because http-server could not enumerate interfaces in this environment.
 - Checked widths from 320 through 1920, both themes, quick search, the 3D section and one guide step. No axe violations surfaced in the sampled states. One local Lighthouse run per profile measured 91 mobile and 100 desktop performance. These are lab samples only.
 - Human review of repair content, physical GPUs, mobile hardware, real assistive technology, zoom and forced colours remain open. The generated product artwork is illustrative, not a source of repair instructions.
+
+## Studio polish and UI review, 2026-12-29
+
+- Kept the review branch separate from main. Replaced duplicate feature and privacy cards with four catalogue-backed issue links and a concise local privacy disclosure. Improved focus, progress animations, contrast during reveals, shared colours and spacing. Kept guide, safety and diagnostic content unchanged.
+- Impeccable source findings 4 to 0. Unslop scanned 47 files, 29 to 11 minor findings. Hallmark on built HTML with rendering went from 82 to 5 failures. Remaining flags concern a missing tool stamp, text density, the decorative nav indicator and two inactive theme icons. There are also 42 style prompts and 17 warnings. No blanket compliance claim.
+- Production entry 165,769 bytes and 1,231,391 bytes total. 48 Node checks passed. Chromium Playwright passed 105 and skipped 11 conditional cases on the four configured profiles using the same local test launcher as above. Sampled axe scans returned no violations. No physical-device, assistive technology or new Lighthouse claims.

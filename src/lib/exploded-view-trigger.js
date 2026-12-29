@@ -46,7 +46,7 @@ export function initStory() {
       $('#part').textContent = data[i][0];
       $('#desc').textContent = data[i][1];
       $('#count').textContent = '0' + (i + 1) + ' / 04';
-      $('#fill').style.width = (i + 1) * 25 + '%';
+      $('#fill').style.transform = `scaleX(${(i + 1) / 4})`;
     }
     render();
   }
@@ -185,7 +185,9 @@ export function initStory() {
     block(base, 0, -3.405, 0.13, 0.68, 0.04, 0.12, black);
     for (let i of [-1, 1])
       for (let j = 0; j < 5; j++) block(base, i * (0.6 + j * 0.16), -3.41, 0.13, 0.06, 0.03, 0.06, black);
-    block(bat, -0.32, -0.9, 0, 2.22, 4.1, 0.18, 0x303643, 0.16);
+    // Separate the satin wrap, rolled rim and dark face with a thin highlight.
+    block(bat, -0.32, -0.9, 0, 2.22, 4.1, 0.15, 0x3e424b, 0.22);
+    block(bat, -0.32, -0.9, 0.15, 2.17, 4.05, 0.03, 0x838b98, 0.2);
     block(bat, -0.32, -0.88, 0.18, 2.05, 3.94, 0.01, black, 0.13);
     for (let j = 0; j < 7; j++)
       block(bat, -0.65, -1.72 - j * 0.09, 0.2, 1 - (j % 3) * 0.19, 0.012, 0.01, 0x727783);

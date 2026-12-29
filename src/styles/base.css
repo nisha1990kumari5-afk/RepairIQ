@@ -189,8 +189,8 @@ ol {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--color-text-muted);
 }
 
@@ -219,7 +219,7 @@ ol {
   pointer-events: none;
   border-color: var(--color-border-strong);
   border-style: solid;
-  opacity: 0.85;
+  opacity: 1;
 }
 
 .ticked::before {
