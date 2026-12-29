@@ -227,7 +227,9 @@ const inlineCss = async (names, deferred) => {
       await fail('inline-build: FAIL');
     }
   }
-  css = minifyCss(css).trim();
+  // Retain the leading CSS audit record separately from ordinary source comments.
+  const audit = css.match(/^\/\* Hallmark[^\n]*?\*\//u)?.[0] || '';
+  css = audit + minifyCss(css).trim().replaceAll('url(/assets/', 'url(./assets/');
   if (!css) return '';
   const attr = deferred ? ' media="print" onload="this.media=\'all\'"' : '';
   return `<style${attr}>${escapeCloseTag(css, 'style')}</style>`;
@@ -294,15 +296,18 @@ out = out.replace(/<link\b[^>]*rel="stylesheet"[^>]*>\s*/gi, (tag) =>
 out = out.replace(/(<(?:style|script)\b[^>]*>[\s\S]*?<\/(?:style|script)>)|>\s*\n\s*</g,
   (match, block) => block || '> <');
 
-// 5. Fail if any local src/href reference survived inlining.
+// 5. Only packaged WebP files may remain as local image references.
+// Gate 3 also checks every asset path after pruning the output.
+const unresolvedLocal = (ref) => isLocalRef(ref) &&
+  !(/^(?:\.\/)?assets\/[\w.-]+\.webp$/.test(ref) && assetNames.includes(ref.split('/').pop()));
 // Only check markup OUTSIDE style/script tags — inlined JS/CSS may contain
 // string literals that look like attribute assignments.
 const markupParts = out.split(/(<(?:style|script)\b[^>]*>[\s\S]*?<\/(?:style|script)>)/g);
 const localRefs = markupParts
   .filter((_, i) => i % 2 === 0)
-  .flatMap((part) => [...part.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)]
+  .flatMap((part) => [...part.matchAll(/\b(?:src|srcset|href)\s*=\s*["']([^"']+)["']/gi)]
     .map((match) => match[1]))
-  .filter(isLocalRef);
+  .filter(unresolvedLocal);
 if (localRefs.length) {
   console.error(`inline-build: FAIL — local references remain in dist/index.html: ${localRefs.join(', ')}`);
   await fail('inline-build: FAIL');
@@ -346,9 +351,9 @@ out = out.split(/(<(?:style|script)\b[^>]*>[\s\S]*?<\/(?:style|script)>)/g)
 // 5c. Re-check local references on the markup actually written (quoted or not).
 const localRefsAfter = out.split(/(<(?:style|script)\b[^>]*>[\s\S]*?<\/(?:style|script)>)/g)
   .filter((_, i) => i % 2 === 0)
-  .flatMap((part) => [...part.matchAll(/\b(?:src|href)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi)]
+  .flatMap((part) => [...part.matchAll(/\b(?:src|srcset|href)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi)]
     .map((m) => m[1] || m[2] || m[3]))
-  .filter(isLocalRef);
+  .filter(unresolvedLocal);
 if (localRefsAfter.length) {
   console.error(`inline-build: FAIL — local references remain after compaction: ${localRefsAfter.join(', ')}`);
   await fail('inline-build: FAIL');

@@ -59,47 +59,10 @@
     border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .device-card:hover { transform: translateY(-4px); }
-}
-
 .device-card:hover {
   background: var(--color-surface);
   border-color: var(--color-primary);
   box-shadow: var(--shadow-card-hover);
-}
-
-/* Spotlight-edge accent (CSS-only adaptation of card spotlight effects):
-   a primary rule grows along the top edge on hover/focus. */
-.device-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto auto 0;
-  z-index: 2;
-  width: 100%;
-  height: 3px;
-  background: var(--color-primary);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--duration-normal) var(--ease-out-quart);
-}
-@media (hover: hover) and (pointer: fine) {
-  .device-card:hover::before { transform: scaleX(1); }
-}
-.device-card:focus-visible::before { transform: scaleX(1); }
-
-/* Photo-less cards get the same drafting plate as the hero stage, so a
-   missing photograph reads as an intentional plate, not a broken image. */
-.device-card:not(.has-photo) {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--color-border-strong) 14%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-border-strong) 14%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-.card-photo { transition: transform var(--duration-slow) var(--ease-out-quart); }
-@media (hover: hover) and (pointer: fine) {
-  .device-card:hover .card-photo { transform: scale(1.03); }
 }
 
 .device-card.device-card:active {
@@ -119,8 +82,10 @@
 
 .card-photo {
   width: 100%;
-  height: clamp(120px, 25vh, 200px);
-  object-fit: cover;
+  aspect-ratio: 1.5;
+  background-image: url(/assets/catalogue.webp);
+  background-size: 302% 302%;
+  background-repeat: no-repeat;
   border-radius: var(--radius-card) var(--radius-card) 0 0;
   margin-bottom: var(--space-3);
   display: block;
@@ -141,18 +106,15 @@
 .card-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  gap: var(--space-2);
+  font: 600 var(--text-sm) var(--font-sans);
   color: var(--color-text-muted);
 }
 
 .card-name {
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 1.25rem + 0.5vw, 1.7rem);
-  font-weight: 400;
+  font-weight: 650;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
@@ -204,8 +166,8 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
 }
@@ -228,46 +190,11 @@
   border-color: var(--chip-high-ink);
 }
 
-/* Feature and safety cards ------------------------------------ */
-
-.feature-card,
-.safety-card {
-  padding: var(--card-padding);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-top: var(--border-strong-width) solid var(--color-border-strong);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+.device-card.has-photo .card-photo {
+  width: calc(100% + 2 * var(--card-padding));
+  margin-inline: calc(-1 * var(--card-padding));
+  margin-bottom: var(--space-3);
 }
-
-.feature-icon {
-  box-sizing: content-box;
-  width: 26px;
-  height: 26px;
-  padding: 0.65rem;
-  margin-bottom: var(--space-4);
-  color: var(--color-primary);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-border);
-  border-radius: 0.65rem;
-}
-
-.feature-card h3,
-.safety-card h3 {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 400;
-  letter-spacing: -0.015em;
-}
-
-.feature-card p,
-.safety-card p {
-  margin-top: var(--space-2);
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
-.safety-card { border-top-color: var(--color-success-ink); }
-.safety-card h3 { color: var(--color-success-ink); }
-
-/* Dialog styles removed in Phase 06 with the unreachable dialog code. */
+.device-card .card-name {letter-spacing:-.045em}
+.device-card .card-meta {font-size:.9rem}
+.device-card:hover {box-shadow:0 16px 42px var(--hover-shadow)}

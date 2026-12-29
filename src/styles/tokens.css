@@ -1,3 +1,4 @@
+/* Hallmark · checked: 2026-12-29 · genre: modern-minimal · built: RepairIQ Studio · redesign: polish */
 /* ============================================================
    RepairIQ — Industrial Editorial design tokens.
    Candidate D light foundation: graphite ink on warm paper,
@@ -9,6 +10,9 @@
   color-scheme: dark;
 
   /* Primitive materials — raw values, not component colors. */
+  --cell-ink: #e1e5e8;
+  --oled-black: #040a20;
+  --oled-white: #f4f9ff;
   --paper-50: #FBF8F1;
   --paper-200: #EAE4D8;
   --graphite-950: #111411;
@@ -127,7 +131,7 @@
   --duration-normal: 300ms;
   --duration-slow: 500ms;
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-back: var(--ease-out-quart);
 
   /* Component aliases for downstream implementation. */
   --display-open: 0.5;
@@ -201,4 +205,73 @@
   --shadow-button: 0 3px 0 0 var(--burnt-900);
   --shadow-button-hover: 0 4px 0 0 var(--burnt-900);
   --shadow-focus: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-focus);
+}
+
+/* Studio surfaces. Leave warning, status and severity colours independent. */
+:root {
+  --font-display:var(--font-sans);
+  --container-max:86rem;
+  --radius-card:1.25rem;
+  --radius-btn:.9rem;
+  --tracking-display:-.055em;
+  --shadow-card:0 8px 24px #08113009;
+  --shadow-button:none;
+  --shadow-button-hover:0 6px 12px #00143a1a;
+}
+:root[data-theme=light] {
+  --color-bg:#fff; --color-bg-deep:#f3f6fb;
+  --color-surface:#fff; --color-surface-2:#f4f6fa; --color-surface-3:#e7ecf7;
+  --color-text:#090e1a; --color-text-muted:#455069;
+  --color-border:#7b869c; --color-border-strong:#d7deea;
+  --color-primary:#143ef6; --color-primary-hover:#122fc3; --color-primary-active:#122385;
+  --color-on-btn-primary:#fff; --color-focus:#123ce6;
+}
+:root[data-theme=dark] {
+  --color-bg:#10131c; --color-bg-deep:#0a0e16;
+  --color-surface:#171d2a; --color-surface-2:#1b2130; --color-surface-3:#293143;
+  --color-text:#f5f7ff; --color-text-muted:#c4cce0;
+  --color-border:#8592a9; --color-border-strong:#384258;
+  --color-primary:#9bc2ff; --color-primary-hover:#c4d8ff; --color-primary-active:#e3edff;
+  --color-on-btn-primary:#0b1a32; --color-focus:#a1cdff;
+}
+:root[data-theme] {
+  --color-btn-primary:var(--color-primary); --color-btn-primary-hover:var(--color-primary-hover);
+  --color-btn-primary-active:var(--color-primary-active); --color-accent:var(--color-primary);
+  --card-border:var(--color-border-strong);
+}
+
+/* Studio artwork and controls retain their palette across both themes. */
+:root {
+  --stage-shadow: #000;
+  --pin-shadow: #001d6c70;
+  --stage-bg: #050505;
+  --dialog-shadow: #050d2342;
+  --category-ink: #091932;
+  --chapter-bg: #0b0c10a6;
+  --dialog-backdrop: #0c1427ad;
+  --tooltip-bg: #0e1526;
+  --hover-shadow: #10296017;
+  --pin-ink: #123cf6;
+  --search-shadow: #142c6212;
+  --callout-bg: #151b25de;
+  --case-bg: #171f30;
+  --chapter-ink: #1e0a02;
+  --pin-ring: #3055ff7a;
+  --track-bg: #555;
+  --control-outline: #888;
+  --stage-hint: #c7c7cf;
+  --stage-copy: #e0e0e0;
+  --phone-bg: #e3f0ff;
+  --laptop-bg: #f0eaff;
+  --track-progress: #ff832b;
+  --callout-line: #ff9652;
+  --callout-ring: #ff965244;
+  --control-hover: #ffa369;
+  --chapter-selected: #ffab71;
+  --stage-focus: #ffb577;
+  --stage-fg: #fff;
+  --audio-bg: #fff1c5;
+  --chapter-outline: #ffffff60;
+  --callout-outline: #ffffff6b;
+  --header-shadow: rgb(0 0 0 / 55%);
 }

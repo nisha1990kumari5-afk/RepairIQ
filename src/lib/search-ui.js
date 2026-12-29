@@ -35,7 +35,7 @@ export function initSearch(ctx) {
   // one only at that width.
   const narrow = window.matchMedia('(max-width: 339px)');
   const syncPlaceholder = () => {
-    input.placeholder = narrow.matches ? 'Search devices…' : 'Try “iPhone 13” or “charging port”';
+    input.placeholder = narrow.matches ? 'Search devices…' : 'Search a device or symptom';
   };
   narrow.addEventListener('change', syncPlaceholder);
   syncPlaceholder();

@@ -142,7 +142,7 @@ export function renderGuide(device, guide, stepIndex) {
   bar.setAttribute('aria-valuemax', String(total));
   bar.setAttribute('aria-label', `Repair progress, step ${stepNo} of ${total}`);
   const fill = el('span', 'guide-progress-fill');
-  fill.style.width = `${Math.round((stepNo / total) * 100)}%`;
+  fill.style.transform = `scaleX(${stepNo / total})`;
   bar.append(fill);
 
   const stepTitle = el('h2', 'guide-step-title', `${stepNo}. ${step.title}`);

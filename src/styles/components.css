@@ -27,7 +27,6 @@
 
 .btn:hover {
   border-color: var(--color-primary);
-  transform: translateY(-1px);
 }
 
 .btn:active {
@@ -101,7 +100,8 @@
 .icon-btn:disabled {
   color: var(--button-disabled-fg);
   background: var(--button-disabled-bg);
-  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+  border: 1px solid var(--color-border);
 }
 
 /* Header controls -------------------------------------------- */
@@ -213,7 +213,7 @@
   z-index: 5;
   margin-top: var(--space-5);
   /* fitListbox() scrolls the form to start; keep it clear of the sticky header. */
-  scroll-margin-top: calc(var(--header-h) + 0.75rem);
+  scroll-margin-top: calc(var(--header-h) + var(--space-3));
 }
 
 .search-field {
@@ -244,7 +244,7 @@
   font-size: 1.05rem;
   background: transparent;
   border: 0;
-  outline: none;
+  outline-offset: 2px;
 }
 
 .search-input::placeholder {
@@ -292,10 +292,9 @@
 .search-submit:hover {
   background: var(--color-btn-primary-hover);
   box-shadow: var(--shadow-button-hover);
-  transform: translateY(-1px);
 }
 
-.search-submit:hover svg { transform: translateX(3px); }
+.search-submit:focus-visible { outline-offset: 3px; }
 
 .search-submit.search-submit:active {
   background: var(--color-btn-primary-active);
@@ -327,7 +326,7 @@
   column-gap: var(--space-3);
   width: 100%;
   min-height: var(--touch-target);
-  padding: 0.6rem 0.75rem;
+  padding: 0.6rem var(--space-3);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   text-align: left;
@@ -350,8 +349,8 @@
   justify-self: end;
   font-family: var(--font-mono);
   font-size: 0.64rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   white-space: nowrap;
   color: var(--color-text-muted);
 }

@@ -26,7 +26,7 @@ const EV_CSS = `
 .ev-canvas canvas{display:block;width:100%;height:100%}
 .ev-canvas[aria-hidden="true"]{display:none}
 .ev-controls{display:flex;gap:var(--space-2);justify-content:center;margin-top:var(--space-3);flex-wrap:wrap}
-.ev-btn{display:inline-flex;align-items:center;gap:var(--space-1);min-height:var(--touch-target);padding:var(--space-2) var(--space-4);font-family:var(--font-mono);font-size:var(--text-xs);font-weight:var(--weight-medium);letter-spacing:0.05em;text-transform:uppercase;color:var(--color-text-muted);background:var(--color-surface);border:var(--border-width) solid var(--color-border-strong);border-radius:var(--radius-btn);cursor:pointer}
+.ev-btn{display:inline-flex;align-items:center;gap:var(--space-1);min-height:var(--touch-target);padding:var(--space-2) var(--space-4);font:var(--weight-semibold) var(--text-sm) var(--font-sans);color:var(--color-text-muted);background:var(--color-surface);border:var(--border-width) solid var(--color-border-strong);border-radius:var(--radius-btn);cursor:pointer}
 .ev-btn:hover{border-color:var(--color-primary);color:var(--color-primary)}
 .ev-btn[aria-pressed="true"]{color:var(--color-primary);border-color:var(--color-primary)}
 .ev-component{margin-top:var(--space-2);font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);text-align:center;min-height:1.2em}

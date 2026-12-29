@@ -268,3 +268,36 @@ All Council verdicts:
 **Verification actually run:** units 12+28+8 PASS; Playwright mobile-emulation 18+18+17+17 PASS (4 projects) + Desktop re-run 17 pass/1 skip; world3d spec 11 pass/9 skip; guide steps 4/6/7 screenshots + Finish→device verified; axe v5 0 viol (5 states) + content 0 viol (16 states); Lighthouse 13.9.1 desktop perf 60/67 a11y/BP/SEO 100 (LCP 0.4–0.7s, CLS 0), mobile perf 66 a11y 100 (LCP 1.7s, CLS 0) — ≥90 perf unmet. 3 independent subagent reviews (creative/a11y/code) → findings fixed/re-verified.
 
 **Council final:** PASS WITH CONDITIONS **7.4/10** — `docs/frontend-redesign/council-verdict-final-2026-12-29.md`; closure matrix `closure-matrix-2026-12-29.md`. Open (EV): physical GPU/Android/iOS/SR/zoom/High Contrast NOT RUN; guides `PENDING_VERIFICATION`; home-3D re-enable needs camera/material rework. Phase 07 NOT started, no deployment.
+
+## Studio review branch — 2026-12-29
+
+- Based on ebaa6689. Retains the original catalogue, guide sources and statuses, diagnostic decisions, route IDs and safety disclosures. No release, deployment or Phase 07.
+- Updated the hero, local illustrative imagery, theme colours, category access and quick search. The anatomy section renders on demand and supports manual chapters, reduced motion and a no-WebGL fallback. The earlier fixed world remains disabled. Serve all of dist.
+- Build passed with 166,973 bytes in the entry and 1,232,595 bytes across dist. The three Node unit suites passed 12, 28 and 8 checks. Playwright passed 101 tests and skipped 11 per existing project conditions across the four Chromium profiles. The Linux runner used a temporary configuration to select headless Chromium and a Python static server because http-server could not enumerate interfaces in this environment.
+- Checked widths from 320 through 1920, both themes, quick search, the 3D section and one guide step. No axe violations surfaced in the sampled states. One local Lighthouse run per profile measured 91 mobile and 100 desktop performance. These are lab samples only.
+- Human review of repair content, physical GPUs, mobile hardware, real assistive technology, zoom and forced colours remain open. The generated product artwork is illustrative, not a source of repair instructions.
+
+## Studio polish and UI review, 2026-12-29
+
+- Kept the review branch separate from main. Replaced duplicate feature and privacy cards with four catalogue-backed issue links and a concise local privacy disclosure. Improved focus, progress animations, contrast during reveals, shared colours and spacing. Kept guide, safety and diagnostic content unchanged.
+- Impeccable source findings 4 to 0. Unslop scanned 47 files, 29 to 11 minor findings. Hallmark on built HTML with rendering went from 82 to 5 failures. Remaining flags concern a missing tool stamp, text density, the decorative nav indicator and two inactive theme icons. There are also 42 style prompts and 17 warnings. No blanket compliance claim.
+- Production entry 165,769 bytes and 1,231,391 bytes total. 48 Node checks passed. Chromium Playwright passed 105 and skipped 11 conditional cases on the four configured profiles using the same local test launcher as above. Sampled axe scans returned no violations. No physical-device, assistive technology or new Lighthouse claims.
+
+## Studio review follow-up, 2026-12-29
+
+- Simplified hover and press states, navigation, theme visibility, type sizes and guide borders. Shortened the home instructions while retaining the safety messages. The inliner retains the leading CSS audit note.
+- Hallmark on rendered dist/index.html returned 0 failures, 24 reflex prompts and 12 warnings with zero waivers. Unslop scanned 47 files with no skips or findings. Impeccable source findings remained at zero.
+- Build passed at 162,932 bytes for the entry and 1,228,554 total. All 48 unit checks passed. Playwright passed 109 and skipped 11 conditional cases with the same temporary Chromium runner. The new regression covers theme icons and keyboard navigation. Sampled axe checks passed in the build and portable preview. Hardware and assistive technology checks remain open.
+
+## Interactive phone explorer, 2026-12-29
+
+- Kept all four layers in the Three.js scene throughout the story. Added manual spacing, assembly and rotation, plus a layered interactive SVG for reduced motion and WebGL fallback. Choosing a chapter reopens tightly stacked layers.
+- Production build passed at 166,229 bytes entry and 1,231,851 total. All 48 unit checks passed. Chromium Playwright passed 113 with 11 conditional skips. Standalone assembly, separation and keyboard rotation passed in five profiles including WebGL disabled and reduced motion. Sampled axe checks returned no violations. Physical GPU and phone checks remain unverified.
+- Hallmark rendered audit returned zero failures, 25 reflex prompts and 12 warnings. Unslop returned no findings. Impeccable flagged one advisory about primitive shapes in the interactive SVG. Retained the diagram because each layer moves independently.
+
+## Reversible phone scroll, 2026-12-29
+
+- The section starts assembled. The display, camera unit, PCB and cell lift in sequence above the frame. WebGL and SVG share one position function. Reduced motion and viewports up to 650px high retain manual controls. The generic model is illustrative.
+- Build passed with 169,581 entry bytes and 1,236,525 total. 48 unit checks passed. Chromium passed 117 and skipped 11 conditional cases, including new coverage of reversible gap positions on all four profiles. Tested the portable HTML at 1440, 390, 320 and 1280 (WebGL off), scrolling down and back up. Sampled axe checks reported no violations. No physical hardware validation.
+- Rendered Hallmark had zero failures, 25 reflex prompts and 12 warnings. Unslop had zero findings. Impeccable still advises reviewing the SVG primitive shapes used for the interactive fallback.
+- A second run found a fractional scroll offset at the starting boundary. The regression now seeks just above the sticky start and waits for zero. All 12 repeated checks passed across the four profiles.

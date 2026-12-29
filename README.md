@@ -26,12 +26,17 @@ validation only: **nothing was deployed, uploaded, published or submitted**.
 own explicit authorization. **Phase 04 Photo Assistance remains DEFERRED / NOT
 STARTED** (Option A, `docs/phase-04/closeout-report.md`); no photo feature exists.
 
-The app is a single static page (Industrial Editorial design) with:
+The Studio review branch includes the following features.
 
 - Responsive sticky header with theme toggle and mobile drawer
 - Hero with search combobox (keyboard-navigable suggestions, aliases, cross-category
-  results with an All categories tab during multi-category searches) and WebGL device
-  stage (CSS fallback + reduced-motion support)
+  results with an All categories tab during multi-category searches)
+- Four focusable diagram markers that jump to chapters in a scroll-driven Three.js
+  model. Scroll down to lift the screen, cameras, board and battery in order,
+  then scroll up to seat them back in the frame. Drag to rotate, adjust layer spacing or use Assemble and Explode.
+  Reduced motion and blocked WebGL use an interactive five-layer SVG diagram.
+  The generated product illustrations and generic 3D phone are for orientation only.
+- Ctrl+K or Command+K opens quick search from any page. Escape returns to the current page.
 - Category tabs (Phones / Laptops / Headphones), device grid (9 devices / 33 listed
   problems), and device pages with real listed-issue counts
 - Problem pages for every listed issue: the 10 guide-bearing problems open a guide
@@ -58,10 +63,11 @@ The app is a single static page (Industrial Editorial design) with:
 ## Commands
 
 ```bash
-npm install        # installs Vite only (devDependency)
+npm ci             # install locked dependencies
 npm run dev        # dev server with HMR
-npm run build      # production build + single-file inline step (153,600 B hard gate)
+npm run build      # build and validate the full dist directory
 npm run preview    # serves dist/ locally
+npm run test:mobile # run Playwright after the build with Chromium installed
 node scripts/phase02-unit-test.mjs           # search + content integrity tests
 node scripts/phase03-unit-test.mjs           # diagnostic engine/graph/content tests
 node scripts/content-library-unit-test.mjs   # content-library sources/status/illustration/coverage checks
@@ -88,14 +94,14 @@ environment).
 index.html            Semantic page shell + theme bootstrap + static catalogue notice
 vite.config.js        base ./, esnext, multi-chunk; gzip-embeds content blob; decode-failure notice
 scripts/
-  inline-build.mjs    Post-build: enforces multi-asset byte gates (entry ≤153,600 B hard; per-asset ≤800,000 B; total ≤2,000,000 B; removes over-gate dist)
+  inline-build.mjs    Post-build: enforces multi-asset byte gates (entry and files ≤5 MB each, total ≤15 MB; removes over-gate dist)
   phase02-unit-test.mjs / phase03-unit-test.mjs / content-library-unit-test.mjs   Node assert unit suites
   phase02-journey-test.py / phase03-journey-test.py / phase05-journey-test.py / content-library-journey-test.py
   cdp-journey-test.py / cdp-evidence-check.py / gl-readback-check.py
   phase06-axe-check.py / content-library-axe-check.py / phase06-capture-evidence.py / phase06-lighthouse*.py
 src/
   main.js             Entry point — styles, then isolated motion + UI init
-  styles/             Industrial Editorial tokens + layout/component/scene CSS
+  styles/             Studio tokens, layout, component and scene CSS
   data/catalog-data.js    Catalogue: 3 categories, 9 devices / 33 problems + search aliases (compressed in build)
   data/guides-data.js     10 source-backed guides, all PENDING_VERIFICATION (compressed in build)
   data/diagnostics-data.js 2 diagnostic flows, all PENDING_VERIFICATION (compressed in build)
@@ -107,18 +113,24 @@ src/
   lib/diagnostic.js   Diagnostic view renderer (reuses problem/guide shell)
   lib/router.js, guide.js, illustrations.js  Hash routing, problem/diagnostic/guide views
   lib/ui.js, search-ui.js  Tabs, cross-category search, combobox, drawer, theme, cards
-  lib/motion.js, world3d.js Scroll progress, lazy Three.js world gate + render
+  lib/studio.js       Quick search, category shortcuts and example searches
+  lib/exploded-view-trigger.js, phone-graphics.js   Section-local phone model and scroll controls
+  lib/motion.js, world3d.js   Progress and reveal effects. The old fixed world stays disabled.
+public/assets/        Local illustrations, responsive hero and macro image
 docs/content/         Coverage report, source/verification registers, test report, evidence logs/screenshots
 docs/council/         Independent Council verdicts (milestone 2/3, Phase 02–06, content-library)
 docs/phase-02/ ... docs/phase-06/  Phase reports, logs, screenshots, local release candidate
 ```
 
-## Single-file production output
+## Production output
 
-`npm run build` produces `dist/index.html` plus lazy assets (`assets/three-*.js`, `assets/world3d-*.js`, `assets/exploded-view-*.js`, `assets/images/*.webp`) — system fonts only, no network calls at runtime. The build enforces byte gates: entry ≤5,000,000 B; per-asset ≤5,000,000 B; total ≤15,000,000 B (enforced by `scripts/inline-build.mjs`).
-Current build: **154,328 bytes** for `dist/index.html` + lazy assets (`three-*.js` ~597 KB, `world3d-*.js` ~4.7 KB, `exploded-view-*.js` ~25 KB, `images/*.webp` ~159 KB); total ~782 KB raw. Entry over 150,000 B → Embarko multi-part upload path required (`start_upload`/`add_upload_files`/`deploy_upload`, verified 25 MB / 2,000 files per session).
+Run `npm run build` and serve the entire `dist/` directory. The HTML references
+four local WebP files and two JavaScript modules for the optional 3D section.
+The review build measured 169,581 bytes for the entry and 1,236,525 bytes in total.
+The build checks the entry and each asset against a 5,000,000-byte limit and the
+whole output against 15,000,000 bytes. Keep the directory structure intact.
 
-Phase 07 deployment uses `docs/phase-06/deployment-runbook.md` (current Embarko docs: because the current build is over 150,000 B, the **multi-part upload path** `start_upload`/`add_upload_files`/`deploy_upload` is the primary route; one-call `deploy_app` applies only if a future build is ≤150,000 B; HTTP/upload-page fallbacks). Do not deploy, upload, publish or submit without separate Phase 07 authorization; never claim verified repair content while all 10 guides and 2 diagnostic flows remain `PENDING_VERIFICATION` and 23 problems have no guide. Never claim Lighthouse performance ≥90 (previous Phase 06 measurement: mobile 64–70, desktop 87; not re-run).
+Phase 07 deployment uses `docs/phase-06/deployment-runbook.md` (current Embarko docs: because the current build is over 150,000 B, the **multi-part upload path** `start_upload`/`add_upload_files`/`deploy_upload` is the primary route; one-call `deploy_app` applies only if a future build is ≤150,000 B; HTTP/upload-page fallbacks). Do not deploy, upload, publish or submit without separate Phase 07 authorization; never claim verified repair content while all 10 guides and 2 diagnostic flows remain `PENDING_VERIFICATION` and 23 problems have no guide. For the review branch’s local test results and outstanding device checks, see the latest handoff in `AGENTS.md`.
 
 ## Accessibility & motion
 
@@ -130,7 +142,7 @@ Phase 07 deployment uses `docs/phase-06/deployment-runbook.md` (current Embarko 
   14.69:1 light text, 7.31:1 light marker); this is not an automated axe pass.
 - Keyboard: combobox suggestions/clear, tabs (roving tabindex; hidden All tab skipped),
   skip link, guide next/previous/finish, device-card Enter/Space navigation
-- Reduced motion: static content, no scene animation, reveals visible; forced-colors:
+- Reduced motion: manual diagram controls, no scene animation, reveals visible; forced-colors:
   ButtonText borders on cards, device rows, guide status, buttons, search controls
 - Lighthouse (Phase 06, Lighthouse 13.9.1; not re-run after the content changes):
   accessibility/best-practices/SEO 100 on tested routes; performance **mobile 64–70,

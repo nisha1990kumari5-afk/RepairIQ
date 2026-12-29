@@ -1,6 +1,6 @@
 /* ============================================================
    Motion — reveals, progress, route transitions.
-   WebGL scenes were removed for byte budget; static SVG/CSS fallbacks render instead.
+   Keep content readable while motion initializes.
    Reduced motion disables everything and shows all content.
    ============================================================ */
 
@@ -10,7 +10,7 @@
    class is set and all content stays visible (fail-safe). */
 
 html.reveal-ready [data-reveal] {
-  opacity: 0;
+  opacity: 1;
   transform: translateY(12px);
   transition: opacity var(--dur-slow) var(--ease-out-expo), transform var(--dur-slow) var(--ease-out-expo);
   transition-delay: var(--reveal-delay, 0ms);
@@ -23,7 +23,7 @@ html.reveal-ready [data-reveal].is-visible {
 
 /* Stagger for card grid children (set by JS via --stagger). */
 html.js .card-grid .device-card-item {
-  opacity: 0;
+  opacity: 1;
   transform: translateY(8px);
   transition: opacity var(--dur-slow) var(--ease-out-expo), transform var(--dur-slow) var(--ease-out-expo);
   transition-delay: var(--stagger, 0ms);

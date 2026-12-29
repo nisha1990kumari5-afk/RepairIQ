@@ -1,6 +1,6 @@
 /**
  * Micro-interaction layer (vanilla, zero dependencies).
- * Ripples, magnetic primary CTAs, and the "/" search shortcut.
+ * Magnetic primary CTAs, and the "/" search shortcut.
  * Every effect is opt-in by selector and disabled for touch-first devices
  * or reduced motion where applicable.
  */
@@ -8,28 +8,6 @@
 const FINE = window.matchMedia('(hover: hover) and (pointer: fine)');
 const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)');
 const MAGNETIC = '.btn-magnetic, .guide-nav .btn-primary';
-const RIPPLE = '.btn, .tab, .icon-btn, .search-submit, .search-clear, .suggestion, .diag-opt';
-
-function initRipple() {
-  document.addEventListener('pointerdown', (event) => {
-    if (REDUCE.matches || (event.pointerType === 'mouse' && event.button !== 0)) return;
-    const host = event.target.closest?.(RIPPLE);
-    if (!host || host.disabled || host.getAttribute('aria-disabled') === 'true') return;
-    const rect = host.getBoundingClientRect();
-    const size = Math.ceil(Math.max(rect.width, rect.height) * 2.2);
-    const drop = document.createElement('span');
-    drop.className = 'ripple';
-    drop.style.width = `${size}px`;
-    drop.style.height = `${size}px`;
-    drop.style.left = `${event.clientX - rect.left}px`;
-    drop.style.top = `${event.clientY - rect.top}px`;
-    drop.addEventListener('animationend', () => drop.remove(), { once: true });
-    host.append(drop);
-    // Safety net if animationend never fires (e.g. display switched mid-press).
-    setTimeout(() => drop.remove(), 900);
-  }, { passive: true });
-}
-
 function initMagnetic() {
   if (!FINE.matches) return;
   let active = null;
@@ -114,7 +92,6 @@ function initOrbit() {
 }
 
 export function initMicro() {
-  initRipple();
   initMagnetic();
   initOrbit();
 }
