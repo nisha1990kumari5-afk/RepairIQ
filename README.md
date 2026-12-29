@@ -32,8 +32,9 @@ The Studio review branch includes the following features.
 - Hero with search combobox (keyboard-navigable suggestions, aliases, cross-category
   results with an All categories tab during multi-category searches)
 - Four focusable diagram markers that jump to chapters in a scroll-driven Three.js
-  model. Drag to rotate, adjust layer spacing or use Assemble and Explode.
-  Reduced motion and blocked WebGL use an interactive four-layer SVG diagram.
+  model. Scroll down to lift the screen, cameras, board and battery in order,
+  then scroll up to seat them back in the frame. Drag to rotate, adjust layer spacing or use Assemble and Explode.
+  Reduced motion and blocked WebGL use an interactive five-layer SVG diagram.
   The generated product illustrations and generic 3D phone are for orientation only.
 - Ctrl+K or Command+K opens quick search from any page. Escape returns to the current page.
 - Category tabs (Phones / Laptops / Headphones), device grid (9 devices / 33 listed
@@ -125,7 +126,7 @@ docs/phase-02/ ... docs/phase-06/  Phase reports, logs, screenshots, local relea
 
 Run `npm run build` and serve the entire `dist/` directory. The HTML references
 four local WebP files and two JavaScript modules for the optional 3D section.
-The review build measured 166,229 bytes for the entry and 1,231,851 bytes in total.
+The review build measured 169,581 bytes for the entry and 1,236,525 bytes in total.
 The build checks the entry and each asset against a 5,000,000-byte limit and the
 whole output against 15,000,000 bytes. Keep the directory structure intact.
 

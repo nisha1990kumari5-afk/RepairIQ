@@ -294,3 +294,9 @@ All Council verdicts:
 - Kept all four layers in the Three.js scene throughout the story. Added manual spacing, assembly and rotation, plus a layered interactive SVG for reduced motion and WebGL fallback. Choosing a chapter reopens tightly stacked layers.
 - Production build passed at 166,229 bytes entry and 1,231,851 total. All 48 unit checks passed. Chromium Playwright passed 113 with 11 conditional skips. Standalone assembly, separation and keyboard rotation passed in five profiles including WebGL disabled and reduced motion. Sampled axe checks returned no violations. Physical GPU and phone checks remain unverified.
 - Hallmark rendered audit returned zero failures, 25 reflex prompts and 12 warnings. Unslop returned no findings. Impeccable flagged one advisory about primitive shapes in the interactive SVG. Retained the diagram because each layer moves independently.
+
+## Reversible phone scroll, 2026-12-29
+
+- The section starts assembled. The display, camera unit, PCB and cell lift in sequence above the frame. WebGL and SVG share one position function. Reduced motion and viewports up to 650px high retain manual controls. The generic model is illustrative.
+- Build passed with 169,581 entry bytes and 1,236,525 total. 48 unit checks passed. Chromium passed 117 and skipped 11 conditional cases, including new coverage of reversible gap positions on all four profiles. Tested the portable HTML at 1440, 390, 320 and 1280 (WebGL off), scrolling down and back up. Sampled axe checks reported no violations. No physical hardware validation.
+- Rendered Hallmark had zero failures, 25 reflex prompts and 12 warnings. Unslop had zero findings. Impeccable still advises reviewing the SVG primitive shapes used for the interactive fallback.

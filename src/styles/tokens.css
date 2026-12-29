@@ -10,6 +10,9 @@
   color-scheme: dark;
 
   /* Primitive materials — raw values, not component colors. */
+  --cell-ink: #e1e5e8;
+  --oled-black: #040a20;
+  --oled-white: #f4f9ff;
   --paper-50: #FBF8F1;
   --paper-200: #EAE4D8;
   --graphite-950: #111411;

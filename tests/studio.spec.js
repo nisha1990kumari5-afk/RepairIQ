@@ -102,13 +102,13 @@ test('theme shows one icon and desktop navigation has a keyboard underline', asy
   }
 });
 
-test('reduced motion keeps all four phone parts interactive', async ({ page }) => {
+test('reduced motion keeps all five phone parts interactive', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#/exploded');
   const layers = page.locator('#diagram [data-layer]');
   const spread = page.locator('#spread');
   await expect(page.locator('#diagram')).toBeVisible();
-  await expect(layers).toHaveCount(4);
+  await expect(layers).toHaveCount(5);
   const positions = () => layers.evaluateAll(nodes => nodes.map(n => n.getAttribute('transform')));
   const open = await positions();
   await page.locator('#assemble').click();
@@ -121,4 +121,31 @@ test('reduced motion keeps all four phone parts interactive', async ({ page }) =
   await expect(page.locator('#assemble')).toHaveText('Explode');
   await page.locator('#assemble').click();
   await expect(spread).toHaveValue('100');
+});
+
+test('each scroll interval opens a new gap and reverses exactly', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.route('**/three-*.js', route => route.abort());
+  await page.goto('/#/exploded');
+  await expect(page.locator('#hint')).toContainText('3D unavailable');
+  const pose = async percent => {
+    await page.evaluate(p => {
+      const section = document.querySelector('#exploded');
+      const start = scrollY + section.getBoundingClientRect().top - document.querySelector('header').offsetHeight;
+      const length = section.offsetHeight - document.querySelector('.stage').offsetHeight;
+      scrollTo({top: start + p * length / 100, behavior: 'instant'});
+    }, percent);
+    await expect.poll(async () => Math.abs(Number(await page.inputValue('#spread')) - percent)).toBeLessThan(.2);
+    return page.locator('#diagram [data-layer]').evaluateAll(nodes => {
+      const y = nodes.map(node => node.transform.baseVal.getItem(0).matrix.f);
+      return [y[3]-y[4], y[2]-y[3], y[1]-y[2], y[0]-y[1]];
+    });
+  };
+  const stops = [0,26,45,68,100];
+  const poses = [];
+  for (const stop of stops) poses.push(await pose(stop));
+  for (let i = 0; i < 4; i++) {
+    expect(poses[i+1][i] - poses[i][i]).toBeGreaterThan(40);
+  }
+  for (let i = 3; i >= 0; i--) expect(await pose(stops[i])).toEqual(poses[i]);
 });

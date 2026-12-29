@@ -8,7 +8,11 @@ export {
   MeshStandardMaterial,
   OrthographicCamera,
   Scene,
-  ShaderMaterial,
+  CanvasTexture,
+  MeshBasicMaterial,
+  PlaneGeometry,
+  SRGBColorSpace,
+  TorusGeometry,
   Shape,
   WebGLRenderer
 } from 'three';
