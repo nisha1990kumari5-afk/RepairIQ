@@ -111,68 +111,47 @@
 [data-theme='dark'] .hero-stage img {
   filter: brightness(0.87) saturate(1.15);
 }
+.demo-bar, .pins {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(var(--space-1), 1vw, var(--space-4));
+}
+.demo-bar {
+  order: -1;
+  font-size: var(--text-sm);
+  position: relative;
+  min-height: 48px;
+}
 .pins button {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 44px;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 550;
+}
+.pins button:hover { text-decoration: underline; }
+#demo-play {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  min-width: 44px;
   height: 44px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  z-index: 1;
+  font-weight: 700;
 }
-.pins button:before {
-  content: '+';
-  font: 21px/1 Arial;
-  color: var(--pin-ink);
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--stage-fg);
-  box-shadow:
-    0 0 0 5px var(--pin-ring),
-    0 2px 12px var(--pin-shadow);
-  transition:
-    transform 0.18s,
-    background-color 0.18s;
+.hero-stage {
+  display: flex;
+  flex-direction: column;
 }
-.pins button span {
-  opacity: 0;
+.hero-stage .device {
+  aspect-ratio: 1.14;
+  width: 100%;
+}
+.hero-stage picture {
   position: absolute;
-  bottom: 105%;
-  background: var(--tooltip-bg);
-  color: var(--stage-fg);
-  font: 700 var(--text-sm) var(--font-sans);
-  border-radius: 18px;
-  padding: 6px 13px;
-  pointer-events: none;
-  transition: opacity 0.18s;
+  inset: 0;
+  align-content: center;
 }
-.pins button:is(:focus-visible, :hover) span {
-  opacity: 1;
-}
-.pins button:is(:focus-visible, :hover):before {
-  background: var(--color-primary);
-  color: var(--color-bg);
-}
-.pins button:nth-child(1) {
-  left: 67%;
-  top: 21%;
-}
-.pins button:nth-child(2) {
-  left: 22%;
-  top: 35%;
-}
-.pins button:nth-child(3) {
-  left: 50%;
-  top: 54%;
-}
-.pins button:nth-child(4) {
-  left: 83%;
-  top: 82%;
-}
+.shared-phone .hero-stage picture { visibility: hidden; }
 .tour {
   display: flex;
   align-items: center;
@@ -182,7 +161,7 @@
   font-size: var(--text-sm);
   min-height: 44px;
   width: fit-content;
-  margin: 0 auto;
+  margin: 0;
   color: var(--color-primary);
 }
 .tour svg {
@@ -373,11 +352,7 @@ html:has(#finder[open]) {
     padding: 0.85rem 0.1rem;
     border-radius: 0.75rem;
   }
-  .pins button:before {
-    width: 22px;
-    height: 22px;
-    font-size: 18px;
-  }
+
   #finder {
     margin-top: 4vh;
   }
@@ -434,4 +409,54 @@ html:has(#finder[open]) {
   .hero .search-field {
     padding-left: 0.8rem;
   }
+}
+
+.hero { padding-bottom: var(--space-6); }
+.shortcuts { gap: var(--space-2); }
+.shortcuts button {
+  font-size: clamp(.8rem, 1.05vw, 1rem);
+  padding: .92rem .3rem;
+  gap: .35rem;
+  justify-content: center;
+}
+.shortcuts svg { width: 20px; height: 20px; }
+.shortcuts .go { display: none; }
+@media (max-width: 1050px) {
+  .demo-bar, .pins { gap: var(--space-2); }
+  .demo-bar, .demo-bar .tour { font-size: .8rem; }
+}
+@media (max-width: 767px) {
+  .demo-bar { justify-content: space-between; }
+  .hero-stage .device { aspect-ratio: 1.05; }
+  .hero { padding-bottom: 0; }
+  .shortcuts button { padding: .6rem .12rem; }
+}
+@media (max-width: 360px) {
+  .demo-bar, .pins { gap: var(--space-1); }
+  .demo-bar, .demo-bar .tour { font-size: .72rem; }
+}
+
+#home-view { overflow-x: clip; }
+.shared-phone .device { transform: none; }
+#demo-play::before {
+  content: '';
+  display: block;
+  margin: auto;
+  width: 10px;
+  height: 13px;
+  border-inline: 3px solid;
+}
+#demo-play.paused::before {
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-left: 11px solid;
+  transform: translateX(4px);
+}
+#demo-play:hover { color: var(--color-primary); }
+/* Keep the category shortcuts reachable while search results are open. */
+.hero-search .suggestions {
+  position: relative;
+  inset: auto;
+  margin-top: var(--space-2);
 }

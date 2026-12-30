@@ -6,7 +6,7 @@ export {
   HemisphereLight,
   Mesh,
   MeshStandardMaterial,
-  OrthographicCamera,
+  PerspectiveCamera,
   Scene,
   CanvasTexture,
   MeshBasicMaterial,
@@ -16,3 +16,4 @@ export {
   Shape,
   WebGLRenderer
 } from 'three';
+export { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';

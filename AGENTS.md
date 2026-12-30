@@ -301,3 +301,10 @@ All Council verdicts:
 - Build passed with 169,581 entry bytes and 1,236,525 total. 48 unit checks passed. Chromium passed 117 and skipped 11 conditional cases, including new coverage of reversible gap positions on all four profiles. Tested the portable HTML at 1440, 390, 320 and 1280 (WebGL off), scrolling down and back up. Sampled axe checks reported no violations. No physical hardware validation.
 - Rendered Hallmark had zero failures, 25 reflex prompts and 12 warnings. Unslop had zero findings. Impeccable still advises reviewing the SVG primitive shapes used for the interactive fallback.
 - A second run found a fractional scroll offset at the starting boundary. The regression now seeks just above the sticky start and waits for zero. All 12 repeated checks passed across the four profiles.
+
+## Shared hero and anatomy model, 2026-12-30
+
+- One transparent renderer moves from a reserved hero slot into the sticky anatomy section. The hero cycles through the five groups with pause and resume. Scroll takes over for a reversible sequence. The old world canvas remains disabled. The WebGL-free SVG uses the same timing. Reduced motion and short screens keep manual controls.
+- Added perspective, moving glass and metal reflections, optical rings, contact shading and cable details. This is an illustrative generic phone. The catalogue follows the story with category shortcuts beside search. Search results no longer obscure the shortcuts or collapse before the click completes.
+- Chromium full run passed 116 with 8 conditional skips. After moving six texture colours to tokens, the Studio and world regression subset passed 46 with 6 conditional skips. Node unit checks passed 48. Sampled axe checks were clean. Checked the portable hero cycle, pause, reduced motion and travel to the anatomy section. No physical phone, GPU, screen reader or fresh Lighthouse claim.
+- Final entry 177,005 bytes, full dist 1,248,340, standalone 1,857,544. Hallmark rendered with 0 failures, 23 reflex prompts and 13 warnings. Unslop found no issues in 47 files. Impeccable flags one advisory about SVG primitive shapes in the fallback.

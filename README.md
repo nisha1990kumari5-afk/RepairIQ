@@ -31,10 +31,14 @@ The Studio review branch includes the following features.
 - Responsive sticky header with theme toggle and mobile drawer
 - Hero with search combobox (keyboard-navigable suggestions, aliases, cross-category
   results with an All categories tab during multi-category searches)
-- Four focusable diagram markers that jump to chapters in a scroll-driven Three.js
-  model. Scroll down to lift the screen, cameras, board and battery in order,
+- One Three.js phone shared by the hero and the anatomy section. The hero cycles
+  through assembly and separation. Pause or restart with the round control beside
+  the four chapter links. Scroll to bring the model into the anatomy section.
+  Continue down to lift the screen, cameras, board and battery in order,
   then scroll up to seat them back in the frame. Drag to rotate, adjust layer spacing or use Assemble and Explode.
-  Reduced motion and blocked WebGL use an interactive five-layer SVG diagram.
+  Blocked WebGL uses the same sequence in an interactive five-layer SVG diagram.
+  Reduced motion or heights of 650 CSS pixels and below use manual controls
+  and a static hero fallback where space allows.
   The generated product illustrations and generic 3D phone are for orientation only.
 - Ctrl+K or Command+K opens quick search from any page. Escape returns to the current page.
 - Category tabs (Phones / Laptops / Headphones), device grid (9 devices / 33 listed
@@ -114,7 +118,7 @@ src/
   lib/router.js, guide.js, illustrations.js  Hash routing, problem/diagnostic/guide views
   lib/ui.js, search-ui.js  Tabs, cross-category search, combobox, drawer, theme, cards
   lib/studio.js       Quick search, category shortcuts and example searches
-  lib/exploded-view-trigger.js, phone-graphics.js   Section-local phone model and scroll controls
+  lib/exploded-view-trigger.js, phone-graphics.js   Shared hero and anatomy model with scroll controls
   lib/motion.js, world3d.js   Progress and reveal effects. The old fixed world stays disabled.
 public/assets/        Local illustrations, responsive hero and macro image
 docs/content/         Coverage report, source/verification registers, test report, evidence logs/screenshots
@@ -126,7 +130,7 @@ docs/phase-02/ ... docs/phase-06/  Phase reports, logs, screenshots, local relea
 
 Run `npm run build` and serve the entire `dist/` directory. The HTML references
 four local WebP files and two JavaScript modules for the optional 3D section.
-The review build measured 169,581 bytes for the entry and 1,236,525 bytes in total.
+The review build measured 177,005 bytes for the entry and 1,248,340 bytes in total.
 The build checks the entry and each asset against a 5,000,000-byte limit and the
 whole output against 15,000,000 bytes. Keep the directory structure intact.
 

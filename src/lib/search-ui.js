@@ -224,6 +224,15 @@ export function initSearch(ctx) {
     });
   }
 
+  // Keep the in-flow list open through pointer activation. Otherwise blur
+  // moves the shortcut out from under the pointer before its click fires.
+  document.addEventListener('mousedown', (event) => {
+    if (event.button === 0 && listbox && !listbox.hidden &&
+        event.target.closest('.shortcuts button, .examples button, .demo-bar button, .tour')) {
+      event.preventDefault();
+    }
+  });
+
   // Tabbing or focusing away closes the combobox listbox.
   el.form.addEventListener('focusout', (event) => {
     if (event.relatedTarget && el.form.contains(event.relatedTarget)) return;
