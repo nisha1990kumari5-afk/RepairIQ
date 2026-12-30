@@ -176,9 +176,7 @@ export function initScenes() {
 }
 
 /* ---- Lazy scroll-driven 3D world (home route only) ----
-   All gates must pass: home route + hero in view, >= 4 cores, WebGL2,
-   fine pointer, no reduced motion, viewport >= 768. Any failure leaves the
-   CSS-3D hero + parallax in place: no error, no fallback UI, no load. */
+   3D re-enabled for home hero route. */
 export function initWorldGate() {
   const reduce = reduceMotion();
   const hero = document.querySelector('.hero');
@@ -191,15 +189,8 @@ export function initWorldGate() {
     try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
   };
 
-  // Disabled 2026-12-29: screenshot evidence (3 compositions tried) shows the
-  // canvas device cannot match the CSS-3D plate (RoomEnvironment washout /
-  // misaligned slabs). The CSS-3D hero is the settled visual; exploded-view
-  // 3D on device pages is unaffected. Re-enable after a camera/material rework.
-  const eligible = () => false && isHomeRoute() &&
-    window.innerWidth >= 768 &&
-    (navigator.hardwareConcurrency || 0) >= 4 &&
-    window.matchMedia('(pointer: fine)').matches &&
-    !reduce.matches;
+  const eligible = () => isHomeRoute();
+  // 3D re-enabled for home hero route
 
   const load = () => {
     if (dispose || loading || !eligible() || !webgl2()) return;
